@@ -81,8 +81,17 @@ a.btn{display:block;text-decoration:none}
 @media(prefers-reduced-motion:reduce){.word,.stamp,.guide{transition:none}}
 .snd{flex:none;height:34px;padding:0 12px;border:0;border-radius:17px;background:#fff;color:#6a6f8f;font:800 13px Fredoka,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer;white-space:nowrap}.snd.on{background:linear-gradient(160deg,#5ec8f2,#ff8fb4);color:#fff}
 </style>
+<script>try{if(localStorage.getItem("idol-travel-aj-ok")!=="1")document.documentElement.classList.add("locked")}catch(e){}</script>
+<style>html.locked body>*:not(#tgate){display:none!important}#tgate{display:none}html.locked #tgate{display:flex;position:fixed;inset:0;z-index:99;align-items:center;justify-content:center;padding:24px;background:linear-gradient(160deg,#3a7bd5,#e8558f);font-family:Fredoka,"Zen Maru Gothic",system-ui,sans-serif}
+#tgate .in{background:#fff;border-radius:22px;padding:24px 22px;max-width:360px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+#tgate img{width:72px;height:72px;border-radius:18px}#tgate h1{font:700 22px Fredoka,sans-serif;color:#22264a;margin:10px 0 0}#tgate p{font:500 14px/1.5 Fredoka,sans-serif;color:#6a6f8f;margin:8px 0 14px}
+#tgate input{width:100%;box-sizing:border-box;border:2px solid #d5dae3;border-radius:14px;padding:12px;font:700 18px Fredoka,sans-serif;text-align:center;text-transform:uppercase;letter-spacing:2px}
+#tgate button{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;padding:13px;font:700 16px Fredoka,sans-serif;color:#fff;background:linear-gradient(160deg,#3a7bd5,#e8558f);cursor:pointer}
+#tgate .err{color:#d63f7a;font:600 13px Fredoka,sans-serif;min-height:18px;margin-top:8px}</style>
 </head>
 <body>
+<div id="tgate" role="dialog" aria-labelledby="tg-h"><form class="in" id="tg-f"><img src="icon-192.png" alt=""><h1 id="tg-h">Idol Travel<br>All Japan</h1><p>Thank you for your support! Enter the backer code from your reward email.</p><input id="tg-c" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="BACKER CODE" aria-label="Backer code"><button type="submit">Open the app</button><div class="err" id="tg-e" aria-live="polite"></div></form></div>
+<script>(function(){var f=document.getElementById("tg-f");if(!f)return;f.addEventListener("submit",function(e){e.preventDefault();var v=document.getElementById("tg-c").value.trim().toUpperCase().replace(/\s+/g,"");if(v==="JAPANALL2027"){try{localStorage.setItem("idol-travel-aj-ok","1")}catch(x){}document.documentElement.classList.remove("locked");window.scrollTo(0,0)}else{document.getElementById("tg-e").textContent="That code is not right. Please check your reward email."}})})();</script>
 <div class="app">
   <header><a class="home" href="./" aria-label="Menu">‹ MENU</a><h1>中部地方の旅</h1><span class="clock" id="clock"></span><button class="snd" id="snd" type="button" aria-pressed="false">🔈 OFF</button></header>
   <div class="route" id="route"></div>
