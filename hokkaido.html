@@ -79,11 +79,12 @@ a.btn{display:block;text-decoration:none}
 .pan{margin-top:12px;color:var(--ink)}.pan svg{width:100%;height:auto;display:block}
 .facts span{display:block;font-size:13px;color:var(--soft);font-weight:500}
 @media(prefers-reduced-motion:reduce){.word,.stamp,.guide{transition:none}}
+.snd{flex:none;height:34px;padding:0 12px;border:0;border-radius:17px;background:#fff;color:#6a6f8f;font:800 13px Fredoka,system-ui,sans-serif;box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer;white-space:nowrap}.snd.on{background:linear-gradient(160deg,#5ec8f2,#ff8fb4);color:#fff}
 </style>
 </head>
 <body>
 <div class="app">
-  <header><a class="home" href="./" aria-label="Menu">‹ MENU</a><h1>北海道の旅</h1><span class="clock" id="clock"></span></header>
+  <header><a class="home" href="./" aria-label="Menu">‹ MENU</a><h1>北海道の旅</h1><span class="clock" id="clock"></span><button class="snd" id="snd" type="button" aria-pressed="false">🔈 OFF</button></header>
   <div class="route" id="route"></div>
   <div class="stage" id="stage">
     <svg id="bg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
@@ -221,19 +222,19 @@ function title(){
 function intro(){
  $('extra').innerHTML='';const gn=GUIDES[gi].name;$('who').textContent=gn;score=0;quizN=0;stamps=[];t0=Date.now();clearInterval(tick);tick=setInterval(clock,500);clock();
  speak(`こんにちは！わたしは${gn}。今日は北海道を案内するね。`,`Konnichiwa! Watashi wa ${gn}. Kyō wa Hokkaidō o annai suru ne.`,`Hi! I'm ${gn}. Today I'll show you around Hokkaido.`,['こんにちは！','Konnichiwa!']);
- btns([['つぎへ ▶',()=>{$('extra').innerHTML=MAP;speak('北海道のおいしいものと雪、5か所をめぐるよ。じゅんびはいい？','Hokkaidō no oishii mono to yuki, gokasho o meguru yo. Junbi wa ii?','We\'ll visit 5 spots for Hokkaido food and snow. Ready?',['いこう！','Ikō!']);btns([['いこう！<small>Let\'s go!</small>',()=>goStop(0)]])}]])}
+ btns([['つぎへ ▶<small>NEXT</small>',()=>{$('extra').innerHTML=MAP;speak('北海道のおいしいものと雪、5か所をめぐるよ。じゅんびはいい？','Hokkaidō no oishii mono to yuki, gokasho o meguru yo. Junbi wa ii?','We\'ll visit 5 spots for Hokkaido food and snow. Ready?',['いこう！','Ikō!']);btns([['いこう！<small>Let\'s go!</small>',()=>goStop(0)]])}]])}
 function goStop(i){si=i;step=0;const s=STOPS[i];route();setScene(s.k,s.place);$('stamp').classList.remove('on');run()}
 function run(){
  const s=STOPS[si],st=s.steps[step];
  $('extra').innerHTML='';
  if(!st){finishStop();return}
- if(st.t==='line'){speak(st.jp,st.ro,st.en,st.w);if(st.html)$('extra').innerHTML=st.html;else if(step===0&&s.city)$('extra').innerHTML=hokMap(s.city);btns([['つぎへ ▶',()=>{step++;run()}]]);return}
+ if(st.t==='line'){speak(st.jp,st.ro,st.en,st.w);if(st.html)$('extra').innerHTML=st.html;else if(step===0&&s.city)$('extra').innerHTML=hokMap(s.city);btns([['つぎへ ▶<small>NEXT</small>',()=>{step++;run()}]]);return}
  speak(st.jp,st.ro,st.en,st.w);if(st.t==='quiz')quizN++;
- btns(st.opts.map(o=>[`${esc(o.jp)}<small>${esc(o.en)}</small>`,()=>{if(st.t==='quiz'&&o.ok){score++;s.gold=1}speak(...o.r);btns([['つぎへ ▶',()=>{step++;run()}]])},'opt']))}
+ btns(st.opts.map(o=>[`${esc(o.jp)}<small>${esc(o.en)}</small>`,()=>{if(st.t==='quiz'&&window.SND)SND.ans(!!o.ok);if(st.t==='quiz'&&o.ok){score++;s.gold=1}speak(...o.r);btns([['つぎへ ▶<small>NEXT</small>',()=>{step++;run()}]])},'opt']))}
 function finishStop(){
  const s=STOPS[si];stamps[si]=!!s.gold;$('stamp').innerHTML=stampSvg(s,s.gold);requestAnimationFrame(()=>$('stamp').classList.add('on'));
  const c=SL[si];speak(s.name+c[0],s.name+' '+c[1],c[2].replace('{}',s.en),c[3]);
- btns([[si<STOPS.length-1?`つぎの場所へ ▶<small>Next: ${esc(STOPS[si+1].en)}</small>`:'旅のおわりへ ▶',()=>si<STOPS.length-1?goStop(si+1):ending()]])}
+ btns([[si<STOPS.length-1?`つぎの場所へ ▶<small>Next: ${esc(STOPS[si+1].en)}</small>`:'旅のおわりへ ▶<small>To the end of the trip</small>',()=>si<STOPS.length-1?goStop(si+1):ending()]])}
 function ending(){
  clearInterval(tick);const sec=Math.floor((Date.now()-t0)/1000);si=STOPS.length;route();setScene('start','旅のおわり');$('stamp').classList.remove('on');
  speak('北海道、ぜんぶ回れたね！ありがとう！','Hokkaidō, zenbu mawareta ne! Arigatō!','We made it all around Hokkaido! Thank you!',['ありがとう！','Arigatō!']);
@@ -246,5 +247,37 @@ title();
 }
 </script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script>
+<script>
+/* 音：最初は音なし。ボタンで ON にすると琴風のBGM。クイズの正解・不正解に、やさしい音。ファイルは使わない。 */
+(function(){
+const K='idolTravelSound';let on=sessionStorage.getItem(K)==='1';let ac,master,bgm,wet,timer=null,next=0,pos=4,bar=0;
+const N={D3:146.83,A3:220,D4:293.66,E4:329.63,Fs4:369.99,G4:392,A4:440,B4:493.88,D5:587.33,E5:659.26,Fs5:739.99,G5:783.99,A5:880,B5:987.77,D6:1174.66};
+const SC=['A4','B4','D5','E5','Fs5','A5','B5','D6'];
+function init(){if(ac)return;const C=window.AudioContext||window.webkitAudioContext;if(!C)return;ac=new C();
+ master=ac.createGain();master.gain.value=.9;master.connect(ac.destination);
+ const d=ac.createDelay(1);d.delayTime.value=.34;const fb=ac.createGain();fb.gain.value=.38;const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;
+ d.connect(lp);lp.connect(fb);fb.connect(d);lp.connect(master);wet=ac.createGain();wet.gain.value=.45;wet.connect(d);
+ bgm=ac.createGain();bgm.gain.value=0;bgm.connect(master);bgm.connect(wet)}
+function pluck(f,t,vol,out,dur){const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0003,t+dur);
+ const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.setValueAtTime(Math.min(f*10,12000),t);lp.frequency.exponentialRampToValueAtTime(f*2.4,t+dur*.5);lp.connect(g);g.connect(out);
+ [[1,'triangle',1],[2,'sine',.4],[3,'sine',.18],[4,'sine',.06]].forEach(([m,ty,a])=>{const o=ac.createOscillator();o.type=ty;o.frequency.setValueAtTime(f*m*1.008,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.09);const ga=ac.createGain();ga.gain.value=a;o.connect(ga);ga.connect(lp);o.start(t);o.stop(t+dur+.05)})}
+function bell(f,t,vol,dur){const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0003,t+dur);g.connect(master);g.connect(wet);
+ [[1,1],[2.01,.25],[3,.06]].forEach(([m,a])=>{const o=ac.createOscillator();o.type='sine';o.frequency.value=f*m;const ga=ac.createGain();ga.gain.value=a;o.connect(ga);ga.connect(g);o.start(t);o.stop(t+dur+.05)})}
+const BEAT=.6;
+function sched(){while(next<ac.currentTime+.6){const t=next;
+ if(bar%8===0){pluck(N.D4,t,.07,bgm,3.5);pluck(N.Fs4,t+.06,.05,bgm,3.2);pluck(N.A4,t+.12,.05,bgm,3)}
+ if(Math.random()<.7){pos=Math.max(0,Math.min(SC.length-1,pos+[-2,-1,-1,1,1,2,0][Math.floor(Math.random()*7)]));pluck(N[SC[pos]],t,.075,bgm,2);
+  if(Math.random()<.3)pluck(N[SC[Math.min(SC.length-1,pos+1)]],t+BEAT/2,.05,bgm,1.6)}
+ next+=BEAT*(Math.random()<.12?2:1);bar++}}
+function startBgm(){init();if(!ac)return;ac.resume();if(timer)return;next=ac.currentTime+.15;bgm.gain.cancelScheduledValues(ac.currentTime);bgm.gain.setValueAtTime(bgm.gain.value,ac.currentTime);bgm.gain.linearRampToValueAtTime(.9,ac.currentTime+2.5);timer=setInterval(sched,150);sched()}
+function stopBgm(){if(!ac)return;clearInterval(timer);timer=null;bgm.gain.cancelScheduledValues(ac.currentTime);bgm.gain.setValueAtTime(bgm.gain.value,ac.currentTime);bgm.gain.linearRampToValueAtTime(0,ac.currentTime+.6)}
+function paint(){const b=document.getElementById('snd');if(b){b.textContent=on?'🔊 ON':'🔈 OFF';b.setAttribute('aria-pressed',on);b.classList.toggle('on',on)}}
+window.SND={ans(ok){if(!on||!ac)return;ac.resume();const t=ac.currentTime+.02;
+ if(ok){bell(N.B5,t,.16,1.4);bell(N.G5,t+.16,.16,1.8)}else{pluck(N.E4,t,.1,master,1.4);pluck(N.D4,t+.18,.08,master,1.6)}}};
+document.addEventListener('DOMContentLoaded',()=>{paint();const b=document.getElementById('snd');if(b)b.addEventListener('click',e=>{e.stopPropagation();on=!on;sessionStorage.setItem(K,on?'1':'0');paint();on?startBgm():stopBgm()})});
+const first=()=>{if(on)startBgm()};document.addEventListener('pointerdown',first,{once:true});document.addEventListener('keydown',first,{once:true});
+document.addEventListener('visibilitychange',()=>{if(!ac)return;if(document.hidden)ac.suspend();else if(on)ac.resume()});
+})();
+</script>
 </body>
 </html>
