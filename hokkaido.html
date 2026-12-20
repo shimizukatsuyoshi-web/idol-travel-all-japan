@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#3a7bd5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="All Japan">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Idol Travel · Hokkaido 北海道</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fde7ee,#1b1830);--ink:light-dark(#22264a,#f4eef6);--card:light-dark(#ffffff,#2a2645);
+--soft:light-dark(#6a6c8c,#b9b4cf);--line:light-dark(#f3c4d3,#4a4468);--red:#e0432f;--pink:#ef6f96;--indigo:#2f3a8f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+.app{max-width:540px;margin:0 auto;padding:12px 12px 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.home{flex:none;display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 12px;border-radius:17px;background:#fff;color:inherit;text-decoration:none;font-weight:900;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.home+h1{margin-right:auto;white-space:nowrap;font-size:clamp(16px,5.2vw,22px)}
+h1{font-size:26px;line-height:1.1;margin:0;font-weight:900}
+.clock{font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0}
+.route div{text-align:center;font-size:13px;font-weight:700;color:var(--soft)}
+.route i{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:3px}
+.route .done i{background:var(--pink)}.route .now i{background:var(--red)}.route .now{color:var(--ink)}
+.stage{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#cfe6f7;box-shadow:0 6px 0 light-dark(#f3c4d3,#0f0d1d)}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.place{position:absolute;right:12px;bottom:10px;background:rgba(255,255,255,.92);color:#22264a;border-radius:999px;padding:3px 12px;font-weight:900;font-size:14px;white-space:nowrap}
+.guide{position:absolute;left:12px;bottom:-4px;width:28%;max-width:150px;aspect-ratio:1;border-radius:18px 18px 0 0;overflow:hidden;border:4px solid #fff;border-bottom:0;background:#fff;transition:transform .35s}
+.guide img{width:100%;height:100%;object-fit:cover;display:block}
+.guide.pop{transform:translateY(-6px)}
+.word{position:absolute;left:12px;top:10px;max-width:50%;background:#fff;color:#22264a;border-radius:18px;padding:6px 14px 7px;box-shadow:0 4px 0 rgba(34,38,74,.18);opacity:0;transform:scale(.6);transform-origin:left bottom;transition:.25s cubic-bezier(.3,1.5,.5,1)}
+.word.on{opacity:1;transform:none}
+.word::before{content:"";position:absolute;left:34px;bottom:-13px;border-style:solid;border-color:#fff transparent transparent;border-width:14px 9px 0}
+.word b{display:block;font-size:clamp(17px,5vw,26px);font-weight:900;line-height:1.2;white-space:nowrap}
+.word em{display:block;font-size:14px;font-weight:700;font-style:normal;color:#e0432f;line-height:1.25}
+.word span{display:block;font-size:13px;color:#6a6c8c;font-style:italic}
+.stamp{position:absolute;right:14px;bottom:46px;width:74px;height:74px;opacity:0;transform:scale(1.8) rotate(-20deg);transition:.35s cubic-bezier(.3,1.5,.5,1)}
+.stamp.on{opacity:1;transform:scale(1) rotate(-8deg)}
+.talk{margin-top:14px;background:var(--card);border-radius:20px;padding:14px 16px 16px;border:2px solid var(--line)}
+.who{font-size:13px;font-weight:900;color:var(--pink)}
+.jp{font-size:20px;font-weight:900;line-height:1.4;margin:2px 0 4px;text-wrap:pretty}
+.ro{font-size:14px;color:var(--soft);font-style:italic;margin:0}
+.en{font-size:15px;margin:2px 0 0}
+.acts{display:grid;gap:8px;margin-top:14px}
+.btn{font:inherit;font-weight:900;font-size:17px;min-height:50px;border:0;border-radius:16px;padding:10px 16px;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 4px 0 #a52a1c;text-align:center}
+.btn small{display:block;font-weight:500;font-size:13px;opacity:.9}
+.btn.opt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);text-align:left}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a52a1c}
+.btn:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pick button{font:inherit;font-weight:900;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px;cursor:pointer}
+.pick button[aria-pressed=true]{border-color:var(--red)}
+.pick img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px}
+.book{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
+.book svg{width:100%;height:auto}
+.result{font-size:18px;font-weight:900;margin:6px 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+a.btn{display:block;text-decoration:none}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;margin-top:12px;text-align:center}
+.eq figure{margin:0;border:2px solid var(--line);border-radius:14px;padding:6px 2px}
+.eq4{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.5fr);gap:2px}
+.eq4 b{font-size:16px;white-space:nowrap}
+.eq svg.wide{width:60px}
+.eq svg{width:48px;height:48px}
+.eq b{display:block;font-size:17px;font-weight:900}
+.eq span{display:block;font-size:13px;color:var(--soft);font-style:italic}
+.eq small{display:block;font-size:13px;color:var(--red);font-weight:700}
+.eq i{font-style:normal;font-weight:900;font-size:20px;color:var(--red)}
+.facts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.facts li{border-left:4px solid var(--red);padding:2px 0 2px 10px;font-weight:700}
+.pan{margin-top:12px;color:var(--ink)}.pan svg{width:100%;height:auto;display:block}
+.facts span{display:block;font-size:13px;color:var(--soft);font-weight:500}
+@media(prefers-reduced-motion:reduce){.word,.stamp,.guide{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><a class="home" href="./" aria-label="Menu">‹ MENU</a><h1>北海道の旅</h1><span class="clock" id="clock"></span></header>
+  <div class="route" id="route"></div>
+  <div class="stage" id="stage">
+    <svg id="bg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <span class="place" id="place">Japan</span>
+    <div class="guide" id="guide"><img id="gimg" src="g1.jpg" alt="ガイドのMIKU"></div>
+    <div class="word" id="word"><b id="wj"></b><span id="wr"></span><em id="we"></em></div>
+    <svg class="stamp" id="stamp" viewBox="0 0 80 80" aria-hidden="true"></svg>
+  </div>
+  <div class="talk" aria-live="polite">
+    <div class="who" id="who">MIKU</div>
+    <p class="jp" id="jp"></p>
+    <p class="ro" id="ro"></p>
+    <p class="en" id="en"></p>
+    <div id="extra"></div>
+    <div class="acts" id="acts"></div>
+  </div>
+</div>
+<script>
+{
+const PLAY='https://play.google.com/store/apps/details?id=com.jpstudy';
+const GUIDES=[{img:'g1.jpg',name:'MIKU',label:'MIKU'},{img:'g2.jpg',name:'RUI',label:'RUI'}];
+// ---------- 背景の絵 ----------
+const sky=(a,b)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="250" fill="url(#sk)"/>`;
+const flakes=(n,c)=>Array.from({length:n},(_,i)=>`<circle cx="${(i*47)%400}" cy="${(i*31)%210}" r="${i%3?1.8:2.8}" fill="${c||'#fff'}"/>`).join('');
+const crab=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><g stroke="#c8241f" stroke-width="4" stroke-linecap="round" fill="none">${[-1,1].map(d=>[0,1,2,3].map(i=>`<path d="M${d*14} ${-2+i*4}l${d*14} ${-6+i*5}l${d*6} 10"/>`).join('')).join('')}<path d="M-10-8l-10-14M10-8l10-14"/></g><ellipse cx="0" cy="0" rx="20" ry="13" fill="#e0432f"/><circle cx="-21" cy="-25" r="6" fill="#e0432f"/><circle cx="21" cy="-25" r="6" fill="#e0432f"/><circle cx="-6" cy="-12" r="3" fill="#fff"/><circle cx="6" cy="-12" r="3" fill="#fff"/><circle cx="-6" cy="-12" r="1.4" fill="#2a1a1a"/><circle cx="6" cy="-12" r="1.4" fill="#2a1a1a"/></g>`;
+const BG={
+ start:()=>sky('#bfe3fb','#f4f8ff')+`<path d="M0 150 L80 90 L150 140 L240 70 L330 130 L400 100 V250 H0Z" fill="#9ab4d0"/><path d="M220 82 L240 70 L262 86 L250 90 L240 84 L230 92Z M62 104 L80 90 L98 104Z" fill="#fff"/><path d="M0 200 Q200 180 400 200 V250 H0Z" fill="#fff"/>`+flakes(24),
+ kani:()=>sky('#bfe3fb','#e8f6ff')+`<rect y="110" width="400" height="40" fill="#4f8fc8"/><rect x="150" y="40" width="250" height="16" fill="#e0432f"/>${[0,1,2,3,4,5,6,7].map(i=>`<path d="M${150+i*31.25} 56h31.25l-4 18h-23.25z" fill="${i%2?'#fff':'#e0432f'}"/>`).join('')}<rect x="160" y="56" width="6" height="140" fill="#6a4a2a"/><rect x="388" y="56" width="6" height="140" fill="#6a4a2a"/><rect x="150" y="160" width="250" height="20" fill="#cfe6f7"/><rect x="150" y="180" width="250" height="70" fill="#8a5a2a"/>`+crab(215,150,1)+crab(290,152,1.1)+crab(360,150,.95)+`<rect x="0" y="150" width="150" height="100" fill="#c9b8a6"/>`,
+ ramen:()=>sky('#1e2050','#4a3a6a')+[[0,70,60],[60,40,70],[300,60,50],[350,30,50]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${250-y}" fill="#2a2240"/>`).join('')+`<path d="M130 30h270" stroke="#3a2a2a" stroke-width="2"/>${[160,210,260,310,360].map(x=>`<line x1="${x}" y1="30" x2="${x}" y2="40" stroke="#3a2a2a" stroke-width="2"/><rect x="${x-14}" y="40" width="28" height="36" rx="12" fill="#e0432f"/><rect x="${x-14}" y="40" width="28" height="5" fill="#2a1a1a"/><rect x="${x-14}" y="71" width="28" height="5" fill="#2a1a1a"/>`).join('')}<rect y="210" width="400" height="40" fill="#5a3a2a"/><g transform="translate(290 170)"><path d="M-70 0h140q-8 50-70 50t-70-50z" fill="#f4f4f0"/><path d="M-70 0h140" stroke="#c8241f" stroke-width="5"/><ellipse cx="0" cy="2" rx="64" ry="8" fill="#c88a3a"/><path d="M-40 2q8-8 16 0t16 0t16 0t16 0" stroke="#f2d27a" stroke-width="4" fill="none"/><circle cx="30" cy="-1" r="9" fill="#ffe08a"/><path d="M-30-14q-6-16 0-30M0-16q-6-16 0-34M30-14q-6-16 0-30" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/><path d="M60-40l-50 40M70-34l-50 40" stroke="#b8742e" stroke-width="4" stroke-linecap="round"/></g>`,
+ niseko:()=>sky('#8ccbf2','#eef8ff')+`<path d="M170 150 L280 50 L390 150Z" fill="#9ab4d0"/><path d="M250 77 L280 50 L310 77 L298 84 L288 76 L280 86 L272 76 L262 84Z" fill="#fff"/><path d="M0 140 Q140 120 230 170 T400 160 V250 H0Z" fill="#f4f8ff"/><path d="M0 250 L120 150 Q200 190 400 190 V250Z" fill="#fff"/>${[[30,150],[60,140],[340,175],[370,170]].map(([x,y])=>`<path d="M${x} ${y}l-12 26h24z" fill="#3f7a4a"/><path d="M${x} ${y}l-6 12h12z" fill="#fff"/>`).join('')}<g transform="translate(300 200) rotate(-18)"><path d="M-30 18h60" stroke="#2f3a8f" stroke-width="4" stroke-linecap="round"/><path d="M-6 16l4-18 10 0 6 18" stroke="#e0432f" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="-4" y="-22" width="12" height="20" rx="4" fill="#e0432f"/><circle cx="2" cy="-30" r="7" fill="#f2c9a0"/><path d="M-5-32q7-10 14 0z" fill="#2f3a8f"/><path d="M-6-14l-14 22M10-14l16 20" stroke="#5a5a5a" stroke-width="2"/></g>${Array.from({length:20},(_,i)=>`<circle cx="${(i*53)%400}" cy="${(i*29)%140}" r="2" fill="#fff"/>`).join('')}`,
+ jaga:()=>sky('#9fd3f5','#eaf6ff')+`<path d="M0 120 Q200 95 400 120 V250 H0Z" fill="#8a6a3a"/>${[130,155,180,205,230].map((y,i)=>`<path d="M0 ${y} Q200 ${y-20} 400 ${y}" stroke="#4f8a3a" stroke-width="10" fill="none" stroke-dasharray="14 10"/>`).join('')}<g transform="translate(295 175)"><ellipse cx="0" cy="30" rx="80" ry="18" fill="#fff"/><ellipse cx="0" cy="26" rx="62" ry="12" fill="#e8eef5"/><ellipse cx="0" cy="0" rx="48" ry="34" fill="#d8b070"/><path d="M-20-8q20 14 40 0" stroke="#f4e4b0" stroke-width="10" fill="none"/><rect x="-14" y="-30" width="28" height="18" rx="3" fill="#ffe08a"/><path d="M-12-12q-2 8 4 14M10-12q4 10-2 16" stroke="#ffe08a" stroke-width="4" fill="none"/><path d="M-20-44q-6-14 0-26M10-46q-6-14 0-26" stroke="#fff" stroke-width="3" fill="none" opacity=".7"/></g>`,
+ yuki:()=>sky('#141a40','#3a4a80')+`<path d="M0 200 Q200 182 400 200 V250 H0Z" fill="#eef4ff"/><g transform="translate(290 200)" fill="#f4f8ff" stroke="#b8c8e0" stroke-width="2"><rect x="-80" y="-60" width="160" height="60"/><rect x="-60" y="-100" width="40" height="40"/><rect x="20" y="-100" width="40" height="40"/><rect x="-18" y="-120" width="36" height="60"/><path d="M-66-100l26-26 26 26zM14-100l26-26 26 26zM-24-120l24-30 24 30z"/><path d="M-16 0v-30q16-14 32 0v30z" fill="#b8c8e0"/></g><g fill="#ffd84a" opacity=".55">${[200,240,340,380].map(x=>`<circle cx="${x}" cy="196" r="5"/>`).join('')}</g>`+flakes(36)
+};
+// ---------- 図と解説 ----------
+const fig=(svg,k,r,e,c)=>`<figure><svg ${c?'class="wide" viewBox="0 0 64 48"':'viewBox="0 0 48 48"'} aria-hidden="true">${svg}</svg><b>${k}</b><span>${r}</span><small>${e}</small></figure>`;
+const eq=(label,parts,four)=>`<div class="eq${four?' eq4':''}" role="img" aria-label="${label}">${parts.map((p,i)=>p+(i<parts.length-1?`<i>${i===parts.length-2?'＝':'＋'}</i>`:'')).join('')}</div>`;
+const facts=a=>`<ul class="facts">${a.map(([j,e])=>`<li>${j}<span>${e}</span></li>`).join('')}</ul>`;
+const CRAB_I=`<g transform="translate(24 28) scale(.7)"><g stroke="#c8241f" stroke-width="4" stroke-linecap="round" fill="none"><path d="M-14-2l-14-6l-6 10M-14 4l-14 0l-6 10M14-2l14-6l6 10M14 4l14 0l6 10M-10-8l-10-14M10-8l10-14"/></g><ellipse cx="0" cy="0" rx="20" ry="13" fill="#e0432f"/><circle cx="-21" cy="-25" r="6" fill="#e0432f"/><circle cx="21" cy="-25" r="6" fill="#e0432f"/><circle cx="-6" cy="-12" r="3" fill="#fff"/><circle cx="6" cy="-12" r="3" fill="#fff"/></g>`;
+const ICON={
+ hair:`<path d="M10 40q4-16 0-30M20 40q4-16 0-30M30 40q4-16 0-30M40 40q4-16 0-30" stroke="#6a4a2a" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+ crab:CRAB_I,
+ kegani:CRAB_I+`<g stroke="#6a2a1a" stroke-width="1.4" stroke-linecap="round">${[[14,22],[19,19],[24,18],[29,19],[34,22],[17,30],[31,30]].map(([a,b])=>`<path d="M${a} ${b}l-1-4"/>`).join('')}</g>`,
+ miso:`<path d="M8 20h32l-4 22H12z" fill="#c88a3a"/><rect x="6" y="14" width="36" height="8" rx="3" fill="#b8742e"/><path d="M14 18q10-12 20 0" fill="#9a5a2a"/>`,
+ ramen:`<path d="M4 22h40q-3 20-20 20T4 22z" fill="#f4f4f0" stroke="#c8241f" stroke-width="2"/><ellipse cx="24" cy="23" rx="18" ry="3" fill="#f2d27a"/><path d="M12 24q3-4 6 0t6 0t6 0t6 0" stroke="#e0b04a" stroke-width="2" fill="none"/><path d="M34 6L22 22M40 8L28 24" stroke="#b8742e" stroke-width="2.5" stroke-linecap="round"/>`,
+ misoramen:`<path d="M4 22h40q-3 20-20 20T4 22z" fill="#f4f4f0" stroke="#c8241f" stroke-width="2"/><ellipse cx="24" cy="23" rx="18" ry="3" fill="#c88a3a"/><circle cx="30" cy="21" r="4" fill="#ffe08a"/><path d="M12 24q3-4 6 0t6 0" stroke="#f2d27a" stroke-width="2" fill="none"/><path d="M16 14q-3-6 0-10M24 12q-3-6 0-10" stroke="#b8c8d8" stroke-width="2" fill="none"/>`,
+ potato:`<ellipse cx="24" cy="26" rx="18" ry="13" fill="#d8b070"/><circle cx="16" cy="22" r="1.5" fill="#a8803a"/><circle cx="28" cy="30" r="1.5" fill="#a8803a"/><circle cx="32" cy="21" r="1.5" fill="#a8803a"/>`,
+ butter:`<path d="M8 30l10-12h24l-10 12z" fill="#fff3b0"/><path d="M8 30h24v10H8z" fill="#ffe08a"/><path d="M32 30l10-12v10l-10 12z" fill="#f2c84a"/>`,
+ jagabutter:`<ellipse cx="24" cy="28" rx="18" ry="13" fill="#d8b070"/><path d="M12 26q12 8 24 0" stroke="#f4e4b0" stroke-width="5" fill="none"/><rect x="18" y="12" width="12" height="9" rx="2" fill="#ffe08a"/><path d="M19 21q-1 4 2 7M28 21q2 5-1 8" stroke="#ffe08a" stroke-width="2.5" fill="none"/>`
+};
+const KANI_EQ=eq('毛（hair）＋カニ（crab）＝毛ガニ',[fig(ICON.hair,'毛','ke','hair'),fig(ICON.crab,'カニ','kani','crab'),fig(ICON.kegani,'毛ガニ','kegani','hairy crab')])+facts([['北海道は毛ガニ・タラバガニ・ズワイガニが有名','Hairy crab, king crab and snow crab are famous here'],['毛ガニの体には短い毛がある','A hairy crab has short bristles on its shell'],['函館の朝市は朝早くから開いている','Hakodate Morning Market opens very early'],['カニを食べるとみんな静かになる','People go quiet when they eat crab, a common joke']]);
+const MISO_EQ=eq('味噌（miso）＋ラーメン（ramen）＝味噌ラーメン',[fig(ICON.miso,'味噌','miso','soybean paste'),fig(ICON.ramen,'ラーメン','rāmen','ramen'),fig(ICON.misoramen,'味噌ラーメン','miso rāmen','miso ramen')])+facts([['味噌は、大豆を発酵させて作る','Miso is fermented soybean paste'],['大豆に麹（こうじ）と塩をまぜて、何か月もねかせる','Soybeans, kōji and salt rest for months'],['さむい札幌で生まれた、あたたかい味','A warming dish born in chilly Sapporo'],['音を立てて食べてもだいじょうぶ','Slurping is perfectly fine']]);
+const NISEKO_EQ=eq('雪（snow）＋山（mountain）＝雪山',[fig(`<g stroke="#5ab0e0" stroke-width="3" stroke-linecap="round"><path d="M24 4v40M6 14l36 20M6 34l36-20"/></g>`,'雪','yuki','snow'),fig(`<path d="M2 42L24 8L46 42z" fill="#6f8aa8"/>`,'山','yama','mountain'),fig(`<path d="M2 42L24 8L46 42z" fill="#6f8aa8"/><path d="M15 22L24 8L33 22L28 25L24 20L20 25z" fill="#fff"/>`,'雪山','yukiyama','snowy mountain')])+facts([['雪がさらさらで「パウダースノー」とよばれる','The light, dry snow is called powder snow'],['世界中からスキーやスノーボードをしに来る','Skiers and snowboarders come from all over the world'],['富士山ににた「羊蹄山」が見える','You can see Mt. Yotei, which looks like Mt. Fuji'],['冬のあいだ、長くすべれる','The ski season lasts a long time']]);
+const JAGA_EQ=eq('じゃが（potato）＋バター（butter）＝じゃがバター',[fig(ICON.potato,'じゃが','jaga','potato'),fig(ICON.butter,'バター','batā','butter'),fig(ICON.jagabutter,'じゃがバター','jaga batā','buttered potato')])+facts([['日本のじゃがいもの多くは北海道でとれる','Most of Japan\'s potatoes are grown in Hokkaido'],['「じゃが」は「じゃがいも」のこと','"Jaga" is short for "jagaimo" (potato)'],['ふかしたじゃがいもにバターをのせる','A steamed potato topped with butter'],['お祭りの屋台でも人気','A favorite at festival food stalls']]);
+// ---------- 旅の中身 ----------
+const WEN={'よろしくね！':'Nice to meet you!','こんにちは！':'Hello!','いこう！':'Let\'s go!','でっかい！':'Huge!','毛＋カニ':'Hair + crab','毛は？':'Ke?','正解！':'Correct!','ちがうよ':'Not quite','おしい！':'So close!','もくもく':'Steamy!','味噌＋ラーメン':'Miso + ramen','どれにする？':'Which one?','まろやか！':'So mellow!','あまい！':'Sweet!','ふわふわ！':'So fluffy!','雪＋山':'Snow + mountain','山は？':'Yama?','大正解！':'Totally right!','ざんねん！':'Too bad!','はずれ〜':'Miss!','ほくほく':'Warm and fluffy!','じゃが＋バター':'Potato + butter','じゃがいもは？':'Jagaimo?','そのとおり！':'Exactly!','ブッブー':'Buzz!','うーん':'Hmm','さむい〜':'So cold!','何月？':'Which month?','ピンポン！':'Ding ding!','とけちゃう！':'It\'d melt!','あと少し！':'Almost!','どうだった？':'How was it?','たのしい！':'Fun!','うれしい！':'I\'m happy!','またね！':'See you!','ゲット！':'Got it!','もらった！':'Got one!','ばっちり！':'Perfect!','やったね！':'We did it!','そろった！':'All complete!','ありがとう！':'Thank you!'};
+const L=(jp,ro,en,w,html)=>({t:'line',jp,ro,en,w,html});
+const STOPS=[
+ {k:'kani',city:'hakodate',r:'カニ',place:'函館 · Hakodate',name:'カニ',en:'Hakodate Morning Market',mark:'蟹',col:'#e0432f',steps:[
+  L('北海道に着いたよ！まずは函館の朝市。大きなカニがいっぱい！','Hokkaidō ni tsuita yo! Mazu wa Hakodate no asaichi. Ōkina kani ga ippai!','We made it to Hokkaido! First, Hakodate Morning Market. So many big crabs!',['でっかい！','Dekkai!']),
+  L('これは「毛ガニ」。「毛」＋「カニ」で、毛が生えたカニなんだ。','Kore wa "kegani". "Ke" + "kani" de, ke ga haeta kani nanda.','This is "kegani": "ke" (hair) + "kani" (crab), a crab with hair on it.',['毛＋カニ','Ke + kani'],KANI_EQ),
+  {t:'quiz',jp:'「毛」は英語でどれ？',ro:'"Ke" wa eigo de dore?',en:'Which English word is "ke"?',w:['毛は？','Ke wa?'],opts:[
+   {jp:'Hair',en:'け · ke',ok:1,r:['正解！「毛」は hair。毛ガニは毛むくじゃらだね。','Seikai! "Ke" wa hair. Kegani wa kemukujara da ne.','Correct! "Ke" means hair. The hairy crab really is fuzzy.',['正解！','Seikai!']]},
+   {jp:'Leg',en:'あし · ashi',r:['leg は「足」。答えは hair だよ。','Leg wa "ashi". Kotae wa hair da yo.','Leg is "ashi". The answer is hair.',['ちがうよ','Chigau yo']]},
+   {jp:'Eye',en:'め · me',r:['eye は「目」。正しくは hair！','Eye wa "me". Tadashiku wa hair!','Eye is "me". The right answer is hair!',['おしい！','Oshii!']]}]}]},
+ {k:'niseko',city:'niseko',r:'ニセコ',place:'ニセコ · Niseko',name:'ニセコ',en:'Niseko',mark:'山',col:'#2f5fb0',steps:[
+  L('ニセコに来たよ！世界中から、スキーをしに人が来るんだ。','Niseko ni kita yo! Sekaijū kara, sukī o shi ni hito ga kuru n da.','We\'re in Niseko! People come from all over the world to ski here.',['ふわふわ！','Fuwafuwa!']),
+  L('「雪山」は「雪」＋「山」。雪がつもった山のことだよ。','"Yukiyama" wa "yuki" + "yama". Yuki ga tsumotta yama no koto da yo.','"Yukiyama" is "yuki" (snow) + "yama" (mountain): a snowy mountain.',['雪＋山','Yuki + yama'],NISEKO_EQ),
+  {t:'quiz',jp:'「雪山」の「山」は、英語でどれ？',ro:'"Yukiyama" no "yama" wa, eigo de dore?',en:'Which English word is "yama" in "yukiyama"?',w:['山は？','Yama wa?'],opts:[
+   {jp:'Mountain',en:'やま · yama',ok:1,r:['大正解！「山」は mountain。雪山でスキー、たのしそう！','Daiseikai! "Yama" wa mountain. Yukiyama de sukī, tanoshisō!','Totally right! "Yama" means mountain. Skiing on a snowy mountain sounds fun!',['大正解！','Daiseikai!']]},
+   {jp:'River',en:'かわ · kawa',r:['river は「川」。答えは mountain だよ。','River wa "kawa". Kotae wa mountain da yo.','River is "kawa". The answer is mountain.',['ざんねん！','Zannen!']]},
+   {jp:'Sea',en:'うみ · umi',r:['sea は「海」。正しくは mountain！','Sea wa "umi". Tadashiku wa mountain!','Sea is "umi". The right answer is mountain!',['はずれ〜','Hazure~']]}]}]},
+ {k:'ramen',city:'sapporo',r:'ラーメン',place:'札幌 · Sapporo',name:'味噌ラーメン',en:'Miso ramen, Sapporo',mark:'麺',col:'#8a5a2a',steps:[
+  L('札幌は味噌ラーメンの町。湯気がもくもく！','Sapporo wa miso rāmen no machi. Yuge ga mokumoku!','Sapporo is the home of miso ramen. Look at all that steam!',['もくもく','Mokumoku']),
+  L('「味噌ラーメン」は「味噌」＋「ラーメン」。味噌は大豆から作るんだよ。','"Miso rāmen" wa "miso" + "rāmen". Miso wa daizu kara tsukuru n da yo.','"Miso ramen" is "miso" + "ramen". Miso is made from soybeans.',['味噌＋ラーメン','Miso + rāmen'],MISO_EQ),
+  {t:'quiz',jp:'味噌は大豆を「発酵」させて作るよ。「発酵」は英語でどれ？',ro:'Miso wa daizu o "hakkō" sasete tsukuru yo. "Hakkō" wa eigo de dore?',en:'Miso is made by fermenting soybeans. Which English word is "hakkō"?',w:['発酵は？','Hakkō wa?'],opts:[
+   {jp:'Fermentation',en:'はっこう · hakkō',ok:1,r:['正解！「発酵」は fermentation。麹が大豆をゆっくり味噌に変えるんだよ。','Seikai! "Hakkō" wa fermentation. Kōji ga daizu o yukkuri miso ni kaeru n da yo.','Correct! "Hakkō" is fermentation. Kōji slowly turns soybeans into miso.',['正解！','Seikai!']]},
+   {jp:'Frying',en:'あげる · ageru',r:['frying は「あげる」。答えは fermentation だよ。','Frying wa "ageru". Kotae wa fermentation da yo.','Frying is "ageru". The answer is fermentation.',['おしい！','Oshii!']]},
+   {jp:'Freezing',en:'こおらせる · kōraseru',r:['freezing は「こおらせる」。正しくは fermentation！','Freezing wa "kōraseru". Tadashiku wa fermentation!','Freezing is "kōraseru". The right answer is fermentation!',['ざんねん！','Zannen!']]}]}]},
+ {k:'jaga',city:'tokachi',r:'じゃが',place:'十勝 · Tokachi',name:'じゃがバター',en:'Jaga-butter',mark:'芋',col:'#4a8a3a',steps:[
+  L('十勝に来たよ。ほくほくのじゃがいも！このあたりは、じゃがいもがたくさんとれるんだ。','Tokachi ni kita yo. Hokuhoku no jagaimo! Kono atari wa, jagaimo ga takusan toreru n da.','We\'re in Tokachi. Warm, fluffy potatoes! Lots of them are grown around here.',['ほくほく','Hokuhoku']),
+  L('「じゃがバター」は「じゃが」＋「バター」。じゃがいもにバターをのせるだけ！','"Jaga batā" wa "jaga" + "batā". Jagaimo ni batā o noseru dake!','"Jaga-butter" is "jaga" + "butter": just a potato topped with butter!',['じゃが＋バター','Jaga + batā'],JAGA_EQ),
+  {t:'quiz',jp:'「じゃがいも」は英語でどれ？',ro:'"Jagaimo" wa eigo de dore?',en:'Which English word is "jagaimo"?',w:['じゃがいもは？','Jagaimo wa?'],opts:[
+   {jp:'Potato',en:'じゃがいも · jagaimo',ok:1,r:['そのとおり！「じゃがいも」は potato。バターと相性ばつぐん！','Sono tōri! "Jagaimo" wa potato. Batā to aishō batsugun!','Exactly! "Jagaimo" is potato. It goes perfectly with butter!',['そのとおり！','Sono tōri!']]},
+   {jp:'Tomato',en:'トマト · tomato',r:['tomato は「トマト」。答えは potato だよ。','Tomato wa "tomato". Kotae wa potato da yo.','Tomato is "tomato". The answer is potato.',['ブッブー','Bubbū']]},
+   {jp:'Onion',en:'たまねぎ · tamanegi',r:['onion は「たまねぎ」。正しくは potato！','Onion wa "tamanegi". Tadashiku wa potato!','Onion is "tamanegi". The right answer is potato!',['うーん','Ūn']]}]}]},
+ {k:'yuki',city:'sapporo',r:'雪まつり',place:'札幌 · Snow Festival',name:'雪まつり',en:'Sapporo Snow Festival',mark:'雪',col:'#3a8fb8',steps:[
+  L('最後は、さっぽろ雪まつり！雪でできた大きなお城があるよ。','Saigo wa, Sapporo Yuki Matsuri! Yuki de dekita ōkina oshiro ga aru yo.','Last stop: the Sapporo Snow Festival! There\'s a huge castle made of snow.',['さむい〜','Samui~']),
+  {t:'quiz',jp:'さっぽろ雪まつりは、何月にあるかな？',ro:'Sapporo Yuki Matsuri wa, nangatsu ni aru ka na?',en:'In which month is the Sapporo Snow Festival held?',w:['何月？','Nangatsu?'],opts:[
+   {jp:'2月',en:'nigatsu · February',ok:1,r:['ピンポン！2月は「にがつ」。いちばんさむいころだよ。','Pinpon! Nigatsu wa February. Ichiban samui koro da yo.','Ding ding! "Nigatsu" is February, the coldest time of year.',['ピンポン！','Pinpon!']]},
+   {jp:'8月',en:'hachigatsu · August',r:['8月は夏！雪がとけちゃう。答えは2月だよ。','Hachigatsu wa natsu! Yuki ga tokechau. Kotae wa nigatsu da yo.','August is summer! The snow would melt. The answer is February.',['とけちゃう！','Tokechau!']]},
+   {jp:'5月',en:'gogatsu · May',r:['5月は春。正しくは2月！','Gogatsu wa haru. Tadashiku wa nigatsu!','May is spring. The right answer is February!',['あと少し！','Ato sukoshi!']]}]},
+  {t:'choice',jp:'北海道の旅、どうだった？',ro:'Hokkaidō no tabi, dō datta?',en:'How was the Hokkaido trip?',w:['どうだった？','Dō datta?'],opts:[
+   {jp:'たのしかった！',en:'tanoshikatta! · It was fun!',r:['よかった！おいしいものも、雪も、たっぷりだったね。','Yokatta! Oishii mono mo, yuki mo, tappuri datta ne.','Great! Plenty of good food and snow, wasn\'t there?',['たのしい！','Tanoshii!']]},
+   {jp:'また来たい！',en:'mata kitai! · I want to come again!',r:['うれしい！つぎは夏の北海道もいいよ。','Ureshii! Tsugi wa natsu no Hokkaidō mo ii yo.','Yay! Summer in Hokkaido is lovely too.',['うれしい！','Ureshii!']]}]},
+  L('また別の地方にも行こうね。','Mata betsu no chihō ni mo ikō ne.','Let\'s visit another region next time, okay?',['またね！','Mata ne!'])]}
+];
+const JP={
+ hokkaido:'M205 30L235 18L262 40L288 36L272 62L246 72L232 90L218 72L200 62Z',
+ tohoku:'M222 96L238 100L246 130L240 148L222 150L214 128L214 104Z',
+ kanto:'M222 150L240 148L238 168L226 182L210 178L206 160Z',
+ chubu:'M214 128L222 150L206 160L210 178L196 188L178 190L172 166L176 150L192 138L206 120Z',
+ kinki:'M172 166L178 190L176 198L160 198L146 190L142 174L156 164Z',
+ chugoku:'M142 174L146 190L120 188L98 186L78 184L62 188L56 178L76 168L100 164L124 162Z',
+ shikoku:'M100 198L140 196L152 208L134 218L110 216L96 208Z',
+ kyushu:'M48 194L68 192L76 208L70 232L54 246L38 234L34 212Z',
+ okinawa:'M8 252L14 248L16 254L10 258Z M22 244L26 240L28 246Z'
+};
+const japanMap=(hl,label,lx,ly,tx,ty)=>`<div class="pan" role="img" aria-label="日本地図：${label}の位置"><svg viewBox="0 0 300 262" aria-hidden="true"><rect x="2" y="232" width="34" height="28" rx="4" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"/>${Object.entries(JP).map(([k,d])=>`<path d="${d}" fill="${k===hl?'#e0432f':'#cfd6e4'}" stroke="#fff" stroke-width="1.5"/>`).join('')}<path d="M${lx} ${ly}L${tx} ${ty+4}" stroke="currentColor" stroke-width="1.5"/><text x="${tx}" y="${ty}" font-size="17" font-weight="900" fill="currentColor" text-anchor="${tx>lx?'start':'end'}">${label}</text><text x="40" y="250" font-size="13" fill="currentColor" opacity=".7">沖縄</text></svg></div>`;
+const MAP=japanMap('hokkaido','北海道 Hokkaido',236,50,150,40);
+const AREA={
+ donan:['道南','Dōnan','M30 150L60 128L78 140L72 168L52 194L20 182Z',50,166],
+ doo:['道央','Dōō','M60 128L78 112L96 80L120 70L142 90L152 122L122 142L92 152L78 140Z',124,104],
+ dohoku:['道北','Dōhoku','M96 80L100 40L120 8L142 22L172 60L176 90L142 90L120 70Z',138,52],
+ doto:['道東','Dōtō','M142 90L176 90L172 60L232 70L292 50L272 82L242 112L202 142L152 122Z',236,92]
+};
+const CITY={niseko:['ニセコ','Niseko',72,130,'doo'],hakodate:['函館','Hakodate',54,186,'donan'],sapporo:['札幌','Sapporo',90,112,'doo',1],tokachi:['十勝','Tokachi',186,124,'doto']};
+const hokMap=c=>{const [j,e,x,y,a,L]=CITY[c];return `<div class="pan" role="img" aria-label="北海道の地図：${j}の位置"><svg viewBox="0 0 340 200" aria-hidden="true"><g transform="translate(40 2)">${Object.entries(AREA).map(([k,[n,rn,d,lx,ly]])=>`<path d="${d}" fill="${k===a?'#e0432f':'#cfd6e4'}" stroke="#fff" stroke-width="2"/><text x="${lx}" y="${ly}" text-anchor="middle" font-size="13" font-weight="900" fill="${k===a?'#fff':'#4a5070'}">${n}</text><text x="${lx}" y="${ly+12}" text-anchor="middle" font-size="11" fill="${k===a?'#fff':'#4a5070'}">${rn}</text>`).join('')}<circle cx="${x}" cy="${y}" r="6" fill="#ffd84a" stroke="#2a1a1a" stroke-width="2"/><text x="${L?x-12:x+12}" y="${y+5}" text-anchor="${L?'end':'start'}" font-size="15" font-weight="900" fill="currentColor">${j}<tspan font-size="13" font-weight="400" dx="5">${e}</tspan></text></g></svg></div>`};
+const SL=[['のスタンプ、ゲット！','no sutanpu, getto!','You got the {} stamp!',['ゲット！','Getto!']],['のスタンプも、もらったよ！','no sutanpu mo, moratta yo!','You also got the {} stamp!',['もらった！','Moratta!']],['のスタンプ、ばっちり！','no sutanpu, bacchiri!','The {} stamp. Perfect!',['ばっちり！','Bacchiri!']],['のスタンプで、あとひとつ！','no sutanpu de, ato hitotsu!','The {} stamp! Just one more to go!',['やったね！','Yatta ne!']],['のスタンプで、ぜんぶそろった！','no sutanpu de, zenbu sorotta!','The {} stamp completes the set!',['そろった！','Sorotta!']]];
+const $=id=>document.getElementById(id);
+let gi=0,si=-1,step=0,score=0,quizN=0,t0=0,tick=null,stamps=[];
+const stampSvg=(s,gold)=>`<circle cx="40" cy="40" r="34" fill="none" stroke="${gold?'#c99a2a':s.col}" stroke-width="5"/><circle cx="40" cy="40" r="27" fill="none" stroke="${gold?'#c99a2a':s.col}" stroke-width="1.5"/><text x="40" y="52" font-size="32" font-weight="900" text-anchor="middle" fill="${gold?'#c99a2a':s.col}" font-family="serif">${s.mark}</text>`;
+function route(){$('route').innerHTML=STOPS.map((s,i)=>`<div class="${i<si?'done':i===si?'now':''}"><i></i>${s.r||s.name}</div>`).join('')}
+function clock(){const s=Math.floor((Date.now()-t0)/1000);$('clock').textContent=''}
+function speak(jp,ro,en,w){const wd=$('word');wd.classList.remove('on');if(w){$('wj').textContent=w[0];$('wr').textContent=w[1];$('we').textContent=WEN[w[0]]||'';requestAnimationFrame(()=>requestAnimationFrame(()=>wd.classList.add('on')))}for(const[k,v]of[['jp',jp],['ro',ro],['en',en]])$(k).textContent=v||'';const g=$('guide');g.classList.add('pop');setTimeout(()=>g.classList.remove('pop'),300)}
+function btns(list){$('acts').innerHTML='';list.forEach(([html,fn,cls])=>{const b=document.createElement('button');b.className='btn'+(cls?' '+cls:'');b.innerHTML=html;b.addEventListener('click',fn);$('acts').appendChild(b)});$('acts').firstChild?.focus({preventScroll:true})}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function setScene(k,place){$('bg').innerHTML=BG[k]();$('place').textContent=place}
+function title(){
+ setScene('start','Japan');si=-1;route();$('clock').textContent='';$('stamp').classList.remove('on');$('who').textContent='ガイドをえらんでね';
+ speak('いっしょに北海道を旅しよう！','Issho ni Hokkaidō o tabi shiyō!','Let\'s travel around Hokkaido together!',['よろしくね！','Yoroshiku ne!']);
+ $('extra').innerHTML=`<div class="pick" id="pick">${GUIDES.map((g,i)=>`<button data-i="${i}" aria-pressed="${i===gi}"><img src="${g.img}" alt="">${g.label}</button>`).join('')}</div>`;
+ $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gi=+b.dataset.i;$('gimg').src=GUIDES[gi].img;$('gimg').alt='ガイドの'+GUIDES[gi].name;[...$('pick').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('gimg').src=GUIDES[gi].img;
+ btns([['出発する！<small>Start the trip</small>',intro]])}
+function intro(){
+ $('extra').innerHTML='';const gn=GUIDES[gi].name;$('who').textContent=gn;score=0;quizN=0;stamps=[];t0=Date.now();clearInterval(tick);tick=setInterval(clock,500);clock();
+ speak(`こんにちは！わたしは${gn}。今日は北海道を案内するね。`,`Konnichiwa! Watashi wa ${gn}. Kyō wa Hokkaidō o annai suru ne.`,`Hi! I'm ${gn}. Today I'll show you around Hokkaido.`,['こんにちは！','Konnichiwa!']);
+ btns([['つぎへ ▶',()=>{$('extra').innerHTML=MAP;speak('北海道のおいしいものと雪、5か所をめぐるよ。じゅんびはいい？','Hokkaidō no oishii mono to yuki, gokasho o meguru yo. Junbi wa ii?','We\'ll visit 5 spots for Hokkaido food and snow. Ready?',['いこう！','Ikō!']);btns([['いこう！<small>Let\'s go!</small>',()=>goStop(0)]])}]])}
+function goStop(i){si=i;step=0;const s=STOPS[i];route();setScene(s.k,s.place);$('stamp').classList.remove('on');run()}
+function run(){
+ const s=STOPS[si],st=s.steps[step];
+ $('extra').innerHTML='';
+ if(!st){finishStop();return}
+ if(st.t==='line'){speak(st.jp,st.ro,st.en,st.w);if(st.html)$('extra').innerHTML=st.html;else if(step===0&&s.city)$('extra').innerHTML=hokMap(s.city);btns([['つぎへ ▶',()=>{step++;run()}]]);return}
+ speak(st.jp,st.ro,st.en,st.w);if(st.t==='quiz')quizN++;
+ btns(st.opts.map(o=>[`${esc(o.jp)}<small>${esc(o.en)}</small>`,()=>{if(st.t==='quiz'&&o.ok){score++;s.gold=1}speak(...o.r);btns([['つぎへ ▶',()=>{step++;run()}]])},'opt']))}
+function finishStop(){
+ const s=STOPS[si];stamps[si]=!!s.gold;$('stamp').innerHTML=stampSvg(s,s.gold);requestAnimationFrame(()=>$('stamp').classList.add('on'));
+ const c=SL[si];speak(s.name+c[0],s.name+' '+c[1],c[2].replace('{}',s.en),c[3]);
+ btns([[si<STOPS.length-1?`つぎの場所へ ▶<small>Next: ${esc(STOPS[si+1].en)}</small>`:'旅のおわりへ ▶',()=>si<STOPS.length-1?goStop(si+1):ending()]])}
+function ending(){
+ clearInterval(tick);const sec=Math.floor((Date.now()-t0)/1000);si=STOPS.length;route();setScene('start','旅のおわり');$('stamp').classList.remove('on');
+ speak('北海道、ぜんぶ回れたね！ありがとう！','Hokkaidō, zenbu mawareta ne! Arigatō!','We made it all around Hokkaido! Thank you!',['ありがとう！','Arigatō!']);
+ $('extra').innerHTML=`<div class="book">${STOPS.map((s,i)=>`<svg viewBox="0 0 80 80" role="img" aria-label="${s.name}のスタンプ">${stampSvg(s,stamps[i])}</svg>`).join('')}</div>
+ <p class="result">クイズ ${score} / ${quizN} 正解</p>
+ <p class="note">金色のスタンプは、クイズに正解した場所です。</p>`;
+ $('acts').innerHTML=`<a class="btn" href="./">ほかの旅をえらぶ<small>Choose another trip</small></a>`;
+ const b=document.createElement('button');b.className='btn opt';b.innerHTML='もう一度旅する<small>Play again</small>';b.addEventListener('click',()=>{STOPS.forEach(s=>delete s.gold);title()});$('acts').appendChild(b)}
+title();
+}
+</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>

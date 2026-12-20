@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#3a7bd5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="All Japan">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Idol Travel · Kanto 関東</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fde7ee,#1b1830);--ink:light-dark(#22264a,#f4eef6);--card:light-dark(#ffffff,#2a2645);
+--soft:light-dark(#6a6c8c,#b9b4cf);--line:light-dark(#f3c4d3,#4a4468);--red:#e0432f;--pink:#ef6f96;--indigo:#2f3a8f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+.app{max-width:540px;margin:0 auto;padding:12px 12px 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.home{flex:none;display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 12px;border-radius:17px;background:#fff;color:inherit;text-decoration:none;font-weight:900;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.home+h1{margin-right:auto;white-space:nowrap;font-size:clamp(16px,5.2vw,22px)}
+h1{font-size:26px;line-height:1.1;margin:0;font-weight:900}
+.clock{font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.route{display:grid;gap:4px;margin:10px 0}
+.route div{text-align:center;font-size:13px;font-weight:700;color:var(--soft);line-height:1.2}
+.route i{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:3px}
+.route .done i{background:var(--pink)}.route .now i{background:var(--red)}.route .now{color:var(--ink)}
+.stage{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#cfe6f7;box-shadow:0 6px 0 light-dark(#f3c4d3,#0f0d1d)}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.place{position:absolute;right:12px;bottom:10px;background:rgba(255,255,255,.92);color:#22264a;border-radius:999px;padding:3px 12px;font-weight:900;font-size:14px;white-space:nowrap}
+.guide{position:absolute;left:12px;bottom:-4px;width:28%;max-width:150px;aspect-ratio:1;border-radius:18px 18px 0 0;overflow:hidden;border:4px solid #fff;border-bottom:0;background:#fff;transition:transform .35s}
+.guide img{width:100%;height:100%;object-fit:cover;display:block}
+.guide.pop{transform:translateY(-6px)}
+.word{position:absolute;left:12px;top:10px;max-width:50%;background:#fff;color:#22264a;border-radius:18px;padding:6px 14px 7px;box-shadow:0 4px 0 rgba(34,38,74,.18);opacity:0;transform:scale(.6);transform-origin:left bottom;transition:.25s cubic-bezier(.3,1.5,.5,1)}
+.word.on{opacity:1;transform:none}
+.word::before{content:"";position:absolute;left:34px;bottom:-13px;border-style:solid;border-color:#fff transparent transparent;border-width:14px 9px 0}
+.word b{display:block;font-size:clamp(17px,5vw,26px);font-weight:900;line-height:1.2;white-space:nowrap}
+.word em{display:block;font-size:14px;font-weight:700;font-style:normal;color:#e0432f;line-height:1.25}
+.word span{display:block;font-size:13px;color:#6a6c8c;font-style:italic}
+.stamp{position:absolute;right:14px;bottom:46px;width:74px;height:74px;opacity:0;transform:scale(1.8) rotate(-20deg);transition:.35s cubic-bezier(.3,1.5,.5,1)}
+.stamp.on{opacity:1;transform:scale(1) rotate(-8deg)}
+.talk{margin-top:14px;background:var(--card);border-radius:20px;padding:14px 16px 16px;border:2px solid var(--line)}
+.who{font-size:13px;font-weight:900;color:var(--pink)}
+.jp{font-size:20px;font-weight:900;line-height:1.4;margin:2px 0 4px;text-wrap:pretty}
+.ro{font-size:14px;color:var(--soft);font-style:italic;margin:0}
+.en{font-size:15px;margin:2px 0 0}
+.acts{display:grid;gap:8px;margin-top:14px}
+.btn{font:inherit;font-weight:900;font-size:17px;min-height:50px;border:0;border-radius:16px;padding:10px 16px;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 4px 0 #a52a1c;text-align:center}
+.btn small{display:block;font-weight:500;font-size:13px;opacity:.9}
+.btn.opt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);text-align:left}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a52a1c}
+.btn:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pick button{font:inherit;font-weight:900;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px;cursor:pointer}
+.pick button[aria-pressed=true]{border-color:var(--red)}
+.pick img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px}
+.book{display:grid;gap:6px;margin:12px 0}
+.book svg{width:100%;height:auto}
+.result{font-size:18px;font-weight:900;margin:6px 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+a.btn{display:block;text-decoration:none}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;margin-top:12px;text-align:center}
+.eq figure{margin:0;border:2px solid var(--line);border-radius:14px;padding:6px 2px}
+.eq .ic{display:block;font-size:34px;line-height:1.2}
+.eq b{display:block;font-size:17px;font-weight:900}
+.eq span{display:block;font-size:13px;color:var(--soft);font-style:italic}
+.eq small{display:block;font-size:13px;color:var(--red);font-weight:700}
+.eq i{font-style:normal;font-weight:900;font-size:20px;color:var(--red)}
+.facts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.facts li{border-left:4px solid var(--red);padding:2px 0 2px 10px;font-weight:700}
+.facts span{display:block;font-size:13px;color:var(--soft);font-weight:500}
+.pan{margin-top:12px;color:var(--ink)}.pan svg{width:100%;height:auto;display:block}
+@media(prefers-reduced-motion:reduce){.word,.stamp,.guide{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><a class="home" href="./" aria-label="Menu">‹ MENU</a><h1 id="h1"></h1><span class="clock" id="clock"></span></header>
+  <div class="route" id="route"></div>
+  <div class="stage" id="stage">
+    <svg id="bg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <span class="place" id="place">Japan</span>
+    <div class="guide" id="guide"><img id="gimg" src="g1.jpg" alt="ガイドのMIKU"></div>
+    <div class="word" id="word"><b id="wj"></b><span id="wr"></span><em id="we"></em></div>
+    <svg class="stamp" id="stamp" viewBox="0 0 80 80" aria-hidden="true"></svg>
+  </div>
+  <div class="talk" aria-live="polite">
+    <div class="who" id="who">MIKU</div>
+    <p class="jp" id="jp"></p>
+    <p class="ro" id="ro"></p>
+    <p class="en" id="en"></p>
+    <div id="extra"></div>
+    <div class="acts" id="acts"></div>
+  </div>
+</div>
+<script>
+{
+const PLAY='https://play.google.com/store/apps/details?id=com.jpstudy';
+const GUIDES=[{img:'g1.jpg',name:'MIKU'},{img:'g2.jpg',name:'RUI'}];
+// ---------- 絵の部品 ----------
+const sky=(a,b)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="250" fill="url(#sk)"/>`;
+const dots=(n,c,r,h)=>Array.from({length:n},(_,i)=>`<circle cx="${(i*47)%400}" cy="${(i*31)%(h||210)}" r="${r||(i%3?1.8:2.8)}" fill="${c||'#fff'}"/>`).join('');
+const fig=(ic,k,r,e)=>`<figure><span class="ic" aria-hidden="true">${ic}</span><b>${k}</b><span>${r}</span><small>${e}</small></figure>`;
+const eq=(a,b,c,facts)=>`<div class="eq" role="img" aria-label="${a[1]}（${a[3]}）＋${b[1]}（${b[3]}）＝${c[1]}">${fig(...a)}<i>＋</i>${fig(...b)}<i>＝</i>${fig(...c)}</div><ul class="facts">${facts.map(([j,e])=>`<li>${j}<span>${e}</span></li>`).join('')}</ul>`;
+const L=(jp,ro,en,w,html)=>({t:'line',jp,ro,en,w,html});
+const Q=(jp,ro,en,w,opts)=>({t:'quiz',jp,ro,en,w,opts});
+const C=(jp,ro,en,w,opts)=>({t:'choice',jp,ro,en,w,opts});
+// ---------- 日本地図 ----------
+const JP={
+ hokkaido:'M205 30L235 18L262 40L288 36L272 62L246 72L232 90L218 72L200 62Z',
+ tohoku:'M222 96L238 100L246 130L240 148L222 150L214 128L214 104Z',
+ kanto:'M222 150L240 148L238 168L226 182L210 178L206 160Z',
+ chubu:'M214 128L222 150L206 160L210 178L196 188L178 190L172 166L176 150L192 138L206 120Z',
+ kinki:'M172 166L178 190L176 198L160 198L146 190L142 174L156 164Z',
+ chugoku:'M142 174L146 190L120 188L98 186L78 184L62 188L56 178L76 168L100 164L124 162Z',
+ shikoku:'M100 198L140 196L152 208L134 218L110 216L96 208Z',
+ kyushu:'M48 194L68 192L76 208L70 232L54 246L38 234L34 212Z',
+ okinawa:'M8 252L14 248L16 254L10 258Z M22 244L26 240L28 246Z'
+};
+const japanMap=()=>`<div class="pan" role="img" aria-label="日本地図：${R.mapLabel}の位置"><svg viewBox="0 0 300 262" aria-hidden="true"><rect x="2" y="232" width="34" height="28" rx="4" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"/>${Object.entries(JP).map(([k,d])=>`<path d="${d}" fill="${R.hl.includes(k)?'#e0432f':'#cfd6e4'}" stroke="#fff" stroke-width="1.5"/>`).join('')}<path d="M${R.mapLine[0]} ${R.mapLine[1]}L${R.mapLine[2]} ${R.mapLine[3]+4}" stroke="currentColor" stroke-width="1.5"/><text x="${R.mapLine[2]}" y="${R.mapLine[3]}" font-size="17" font-weight="900" fill="currentColor" text-anchor="${R.mapLine[2]>R.mapLine[0]?'start':'end'}">${R.mapLabel.split(' ')[0]}<tspan x="${R.mapLine[2]}" dy="17" font-size="13" font-weight="700">${R.mapLabel.split(' ').slice(1).join(' ')}</tspan></text><text x="40" y="250" font-size="13" fill="currentColor" opacity=".7">沖縄</text></svg></div>`;
+const zoomMap=c=>{const [j,e,x,y,left,lp]=R.cities[c];const lx=lp?lp[0]:x<150?x+60:x-60,ly=lp?lp[1]:y<130?y+40:y-40,anc=lx>x?'start':'end';
+ return `<div class="pan" role="img" aria-label="日本地図：${j}の位置"><svg viewBox="0 0 300 262" aria-hidden="true"><rect x="2" y="232" width="34" height="28" rx="4" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"/>${Object.entries(JP).map(([k,d])=>`<path d="${d}" fill="${R.hl.includes(k)?'#f6c2b9':'#cfd6e4'}" stroke="#fff" stroke-width="1.5"/>`).join('')}${c==='okinawa'?'':'<text x="40" y="250" font-size="13" fill="currentColor" opacity=".7">沖縄</text>'}<path d="M${x} ${y}L${lx} ${ly}" stroke="currentColor" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="5" fill="#e0432f" stroke="#fff" stroke-width="2"/><text x="${lx}" y="${ly+(ly>y?14:-4)}" text-anchor="${anc}" font-size="17" font-weight="900" fill="currentColor">${j}<tspan x="${lx}" dy="16" font-size="13" font-weight="700">${e}</tspan></text></svg></div>`};
+const R={ja:'関東',ro:'Kantō',en:'the Kanto region',h1:'関東の旅',hl:['kanto'],mapLabel:'関東 Kanto',mapLine:[226,166,262,190],
+ zoom:[190,138,64,52],
+ cities:{asakusa:['浅草','Asakusa',228,166],tower:['東京タワー','Tokyo Tower',224,171,1],shibuya:['渋谷','Shibuya',222,169,1],kamakura:['鎌倉','Kamakura',221,177,1],nikko:['日光','Nikko',224,153]},
+ hello:['いっしょに関東を旅しよう！','Issho ni Kantō o tabi shiyō!','Let\'s travel around the Kanto region together!',['よろしくね！','Yoroshiku ne!','Nice to meet you!']],
+ ready:['東京と、そのまわりの5か所をめぐるよ。じゅんびはいい？','Tōkyō to, sono mawari no gokasho o meguru yo. Junbi wa ii?','We\'ll visit 5 spots in and around Tokyo. Ready?',['いこう！','Ikō!','Let\'s go!']]};
+const BG={
+ start:()=>BG.tower(),
+ asakusa:()=>sky('#a9d8f6','#fef3f6')+`<rect y="200" width="400" height="50" fill="#c9b8a6"/><g transform="translate(250 0)"><rect x="-110" y="60" width="220" height="22" fill="#3a2a2a"/><path d="M-130 60h260l-20-24h-220z" fill="#4a3a3a"/><rect x="-96" y="82" width="16" height="130" fill="#c8241f"/><rect x="80" y="82" width="16" height="130" fill="#c8241f"/><rect x="-80" y="82" width="160" height="16" fill="#c8241f"/><ellipse cx="0" cy="150" rx="40" ry="52" fill="#d8322a"/><path d="M-40 130h80M-40 172h80" stroke="#2a1a1a" stroke-width="4"/><text x="0" y="160" font-size="34" font-weight="900" text-anchor="middle" fill="#2a1a1a" font-family="serif">雷門</text></g>`,
+ tower:()=>{
+  const win=(x,y,w,h)=>Array.from({length:Math.floor(h/12)*Math.floor(w/10)},(_,i)=>{const c=i%Math.floor(w/10),r=Math.floor(i/Math.floor(w/10));return (i*7)%5?`<rect x="${x+4+c*10}" y="${y+6+r*12}" width="5" height="6" fill="#ffe7a0" opacity=".85"/>`:''}).join('');
+  const bld=[[0,150,48],[52,176,36],[92,196,40],[322,160,34],[358,132,42]];
+  const hw=y=>6+(y-24)*35/176;
+  let lat='';const ys=[200,182,164,146,128];for(let i=0;i<ys.length-1;i++){const a=ys[i],b=ys[i+1],wa=hw(a),wb=hw(b);lat+=`<path d="M${-wa} ${a}L${wb} ${b}M${wa} ${a}L${-wb} ${b}" stroke="#d8402c" stroke-width="2"/>`}
+  const ys2=[112,98,84,70,58];for(let i=0;i<ys2.length-1;i++){const a=ys2[i],b=ys2[i+1],wa=hw(a),wb=hw(b);lat+=`<path d="M${-wa} ${a}L${wb} ${b}M${wa} ${a}L${-wb} ${b}" stroke="${i%2?'#fff':'#d8402c'}" stroke-width="1.8"/>`}
+  return sky('#ff8a6a','#ffd9b0')
+  +`<circle cx="90" cy="70" r="26" fill="#fff3c8" opacity=".9"/>`
+  +bld.map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${250-y}" fill="#4a4a6a"/>${win(x,y,w,200-y)}`).join('')
+  +`<rect y="200" width="400" height="50" fill="#5a5a7a"/>`
+  +`<g transform="translate(272 0)">`
+  /* legs */
+  +`<path d="M-41 200L-6 24h12L41 200h-12L0 70L-29 200z" fill="#e0432f"/>`
+  /* arch between the legs */
+  +`<path d="M-33 200q33-40 66 0" stroke="#e0432f" stroke-width="5" fill="none"/>`
+  +lat
+  /* white bands */
+  +[[150,4],[96,4],[60,3],[42,3]].map(([y,h])=>{const w=hw(y)+2;return `<rect x="${-w}" y="${y}" width="${w*2}" height="${h}" fill="#fff"/>`}).join('')
+  /* main deck */
+  +`<rect x="-24" y="114" width="48" height="16" rx="2" fill="#f4f4f8"/><rect x="-24" y="118" width="48" height="6" fill="#7ac0e8"/><rect x="-27" y="128" width="54" height="4" fill="#e0432f"/><rect x="-21" y="110" width="42" height="5" fill="#e0432f"/>`
+  /* top deck */
+  +`<rect x="-10" y="52" width="20" height="9" rx="2" fill="#f4f4f8"/><rect x="-10" y="55" width="20" height="3" fill="#7ac0e8"/>`
+  /* antenna */
+  +`<path d="M0 52V6" stroke="#e0432f" stroke-width="3"/><path d="M0 30V6" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/><circle cy="5" r="2.5" fill="#ff3a3a"/>`
+  /* lights */
+  +Array.from({length:12},(_,i)=>{const y=200-i*14,w=hw(y);return `<circle cx="${-w}" cy="${y}" r="1.8" fill="#ffd84a"/><circle cx="${w}" cy="${y}" r="1.8" fill="#ffd84a"/>`}).join('')
+  +`</g>`
+  +`<g fill="#fff" opacity=".9"><circle cx="210" cy="30" r="1.5"/><circle cx="340" cy="24" r="1.2"/><circle cx="160" cy="40" r="1"/><circle cx="380" cy="60" r="1.3"/></g>`;
+ },
+ shibuya:()=>sky('#7fb9e8','#d6ecfb')+`${[[0,40,80],[90,70,60],[160,90,50],[300,30,100],[220,60,70]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${250-y}" fill="#5a6a8a"/>`).join('')}<rect x="10" y="60" width="60" height="30" fill="#ef6f96"/><rect x="310" y="50" width="80" height="34" fill="#ffd84a"/><rect x="228" y="74" width="54" height="30" fill="#4ad0e0"/><rect y="132" width="400" height="118" fill="#b9b9c2"/><rect y="150" width="400" height="72" fill="#55555f"/><path d="M200 132H340L374 250H166Z" fill="#55555f"/><path d="M0 150H197M343 150H400M0 222H176M364 222H400M200 132L197 150M340 132L343 150M176 222L166 250M364 222L374 250" stroke="#e8e8ee" stroke-width="2" fill="none"/><line x1="198" y1="143" x2="342" y2="143" stroke="#fff" stroke-width="12" stroke-dasharray="4 4"/><line x1="173" y1="232" x2="367" y2="232" stroke="#fff" stroke-width="12" stroke-dasharray="4 4"/><line x1="186" y1="152" x2="172" y2="220" stroke="#fff" stroke-width="12" stroke-dasharray="4 4"/><line x1="354" y1="152" x2="368" y2="220" stroke="#fff" stroke-width="12" stroke-dasharray="4 4"/><line x1="200" y1="154" x2="360" y2="218" stroke="#fff" stroke-width="11" stroke-dasharray="4 4"/><line x1="340" y1="154" x2="180" y2="218" stroke="#fff" stroke-width="11" stroke-dasharray="4 4"/><g transform="translate(205.1 148.0) scale(0.71)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#e0432f" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(281.6 148.0) scale(0.71)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#ef6f96" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(260.9 149.0) scale(0.72)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#4a8a3a" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(325.1 149.0) scale(0.72)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#ffffff" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(233.0 150.0) scale(0.72)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#2f3a8f" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(309.4 150.0) scale(0.72)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#f0a030" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(331.2 163.7) scale(0.79)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#2f3a8f" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(208.0 164.0) scale(0.79)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#ffffff" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(181.8 169.7) scale(0.82)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#7a4ab0" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(354.6 169.7) scale(0.82)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#4a8a3a" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(309.0 172.0) scale(0.84)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#4a8a3a" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(232.2 172.3) scale(0.84)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#7a4ab0" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(286.8 180.3) scale(0.88)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#ef6f96" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(248.4 180.4) scale(0.88)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#e0432f" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(272.6 188.4) scale(0.92)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#f0a030" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(272.6 188.6) scale(0.92)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#2f3a8f" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(359.9 192.3) scale(0.94)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#ef6f96" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(177.9 192.7) scale(0.95)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#e0432f" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(288.8 193.7) scale(0.95)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#4a8a3a" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(250.4 196.6) scale(0.97)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#ffffff" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(231.2 201.7) scale(0.99)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#7a4ab0" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(308.0 205.0) scale(1.01)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#ef6f96" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(174.6 212.3) scale(1.05)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#2f3a8f" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(209.0 213.0) scale(1.05)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#e0432f" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(332.2 213.3) scale(1.05)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#f0a030" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(365.8 215.3) scale(1.06)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#f0a030" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(348.4 218.4) scale(1.08)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#ffffff" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(186.8 221.3) scale(1.10)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#2f3a8f" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(216.6 237.0) scale(1.18)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#f0a030" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(318.6 237.0) scale(1.18)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#e0432f" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(189.1 238.0) scale(1.18)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#ef6f96" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(291.0 238.0) scale(1.18)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#7a4ab0" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(253.8 239.0) scale(1.19)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#ffffff" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><g transform="translate(350.8 239.0) scale(1.19)"><rect x="-3.5" y="-13" width="7" height="11" rx="2.5" fill="#2f3a8f" stroke="#2a2a3a" stroke-width=".6"/><circle cy="-16" r="3.4" fill="#2a2a3a"/><path d="M-2-2v5M2-2v5" stroke="#2a2a3a" stroke-width="1.8"/></g><text x="270" y="190" text-anchor="middle" font-size="9" font-weight="900" fill="#ffd84a" opacity=".0">.</text>`,
+ kamakura:()=>sky('#bfe6c8','#f4fbf2')+`<path d="M0 120Q100 70 200 110T400 100V250H0Z" fill="#7fb07a"/>${[[150,150],[392,140],[175,160]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="22" fill="#4f8a4a"/>`).join('')}<rect y="214" width="400" height="36" fill="#d8c8a8"/><g transform="translate(270 0)"><rect x="-108" y="204" width="216" height="16" fill="#9a948a"/><rect x="-98" y="196" width="196" height="10" fill="#aaa49a"/><path d="M-104 198Q-104 160-66 150H66Q104 160 104 198Z" fill="#6f8f86"/><path d="M-64 158Q-74 108-50 92Q-34 82-18 80H18Q34 82 50 92Q74 108 64 158Z" fill="#7a9a90"/><path d="M-18 80Q-34 112-40 156M18 80Q34 112 40 156" stroke="#5f7d74" stroke-width="3" fill="none"/><path d="M-56 112q8 22 6 44" stroke="#4f6c63" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M56 112q-8 22-6 44" stroke="#4f6c63" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-90 186q30-14 60-10" stroke="#4f6c63" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M90 186q-30-14-60-10" stroke="#4f6c63" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-40 194q40-12 80 0" stroke="#4f6c63" stroke-width="2.2" fill="none" stroke-linecap="round"/><ellipse cy="160" rx="34" ry="11" fill="#7a9a90"/><ellipse cy="157" rx="12" ry="5" fill="#5f7d74"/><path d="M-34 160q34 10 68 0" stroke="#4f6c63" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="-12" y="66" width="24" height="18" fill="#7a9a90"/><path d="M-11 72q11 4 22 0" stroke="#4f6c63" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-11 78q11 4 22 0" stroke="#4f6c63" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M-26 40q-8 2-6 16q2 18 6 24q4 2 5-6l-1-30z" fill="#6f8f86"/><path d="M26 40q8 2 6 16q-2 18-6 24q-4 2-5-6l1-30z" fill="#6f8f86"/><ellipse cy="48" rx="25" ry="29" fill="#86a69c"/><g fill="#5f7d74"><circle cx="-11.2" cy="20" r="2.4"/><circle cx="-5.6" cy="20" r="2.4"/><circle cx="0" cy="20" r="2.4"/><circle cx="5.6" cy="20" r="2.4"/><circle cx="11.2" cy="20" r="2.4"/><circle cx="-13.999999999999996" cy="25.4" r="2.4"/><circle cx="-8.399999999999999" cy="25.4" r="2.4"/><circle cx="-2.8" cy="25.4" r="2.4"/><circle cx="2.8" cy="25.4" r="2.4"/><circle cx="8.399999999999999" cy="25.4" r="2.4"/><circle cx="14" cy="25.4" r="2.4"/><circle cx="-22.4" cy="30.8" r="2.4"/><circle cx="-16.799999999999997" cy="30.8" r="2.4"/><circle cx="-11.2" cy="30.8" r="2.4"/><circle cx="-5.6" cy="30.8" r="2.4"/><circle cx="0" cy="30.8" r="2.4"/><circle cx="5.6" cy="30.8" r="2.4"/><circle cx="11.2" cy="30.8" r="2.4"/><circle cx="16.799999999999997" cy="30.8" r="2.4"/><circle cx="22.4" cy="30.8" r="2.4"/><circle cx="-19.599999999999998" cy="36.2" r="2.4"/><circle cx="-13.999999999999996" cy="36.2" r="2.4"/><circle cx="-8.399999999999999" cy="36.2" r="2.4"/><circle cx="-2.8" cy="36.2" r="2.4"/><circle cx="2.8" cy="36.2" r="2.4"/><circle cx="8.399999999999999" cy="36.2" r="2.4"/><circle cx="14" cy="36.2" r="2.4"/><circle cx="19.599999999999998" cy="36.2" r="2.4"/><circle cx="-10" cy="10" r="2.3"/><circle cx="-5" cy="10" r="2.3"/><circle cx="0" cy="10" r="2.3"/><circle cx="5" cy="10" r="2.3"/><circle cx="10" cy="10" r="2.3"/><circle cx="-7.5" cy="15" r="2.3"/><circle cx="-2.5" cy="15" r="2.3"/><circle cx="2.5" cy="15" r="2.3"/><circle cx="7.5" cy="15" r="2.3"/><circle cx="12.5" cy="15" r="2.3"/><circle cx="-10" cy="20" r="2.3"/><circle cx="-5" cy="20" r="2.3"/><circle cx="0" cy="20" r="2.3"/><circle cx="5" cy="20" r="2.3"/><circle cx="10" cy="20" r="2.3"/></g><circle cy="38" r="1.8" fill="#4a6a62"/><path d="M-17 43q8-5 15-1M2 42q7-4 15 1" stroke="#4a6a62" stroke-width="1.8" fill="none"/><path d="M-15 50q6 3 11 0M4 50q6 3 11 0" stroke="#2f4a44" stroke-width="2" fill="none"/><path d="M0 46v13q-4 2-5 1M0 59q4 2 5 1" stroke="#5f7d74" stroke-width="1.6" fill="none"/><path d="M-6 66q6 3 12 0" stroke="#4a6a62" stroke-width="1.8" fill="none"/><path d="M-60 100q-6 30 0 54" stroke="#9fbfb4" stroke-width="3" fill="none" opacity=".6"/></g>`,
+ nikko:()=>{
+  const cedar=(x,h,c)=>`<path d="M${x} 206l-14 0l14-${h}l14 ${h}z" fill="${c}"/><path d="M${x-9} ${206-h*0.45}l9-${h*0.35}l9 ${h*0.35}z" fill="${c}" opacity=".85"/>`;
+  return sky('#ffe7a8','#fff8e4')
+  /* sun with rays: 日 + 光 */
+  +`<g transform="translate(92 58)">${Array.from({length:12},(_,i)=>`<path d="M0 -34L4 -52L-4 -52Z" fill="#ffc83a" opacity=".8" transform="rotate(${i*30})"/>`).join('')}<circle r="27" fill="#ffd84a"/><circle r="20" fill="#ffe680"/></g>`
+  +Array.from({length:7},(_,i)=>`<path d="M92 58L${-40+i*80} 250L${-10+i*80} 250Z" fill="#fff6c8" opacity=".25"/>`).join('')
+  +cedar(20,120,'#2f6a3a')+cedar(55,96,'#3a7a46')+cedar(150,110,'#2f6a3a')+cedar(382,128,'#2f6a3a')+cedar(352,92,'#3a7a46')
+  +`<rect y="200" width="400" height="50" fill="#b8a888"/><path d="M180 250l40-46h100l40 46z" fill="#d8cdb4"/>`
+  /* Yomeimon gate */
+  +`<g transform="translate(270 0)">`
+  +`<rect x="-66" y="182" width="132" height="10" fill="#9a948a"/>`
+  +`<rect x="-58" y="112" width="116" height="72" fill="#fbf7ee"/>`
+  +[-48,-18,18,48].map(x=>`<rect x="${x-5}" y="112" width="10" height="72" fill="#fff"/><rect x="${x-5}" y="112" width="10" height="72" fill="none" stroke="#e0c070" stroke-width="1.2"/>`).join('')
+  +`<path d="M-16 184v-44q16-16 32 0v44z" fill="#3a2a22"/>`
+  +`<rect x="-62" y="104" width="124" height="10" fill="#e0b04a"/>`
+  +Array.from({length:11},(_,i)=>`<circle cx="${-55+i*11}" cy="109" r="3" fill="${i%2?'#3a9ad0':'#e0432f'}"/>`).join('')
+  +`<rect x="-58" y="90" width="116" height="14" fill="#fbf7ee"/>`
+  +Array.from({length:8},(_,i)=>`<rect x="${-54+i*14}" y="93" width="9" height="8" rx="2" fill="${['#3a9ad0','#e0432f','#3aa36a','#e0b04a'][i%4]}"/>`).join('')
+  +`<path d="M-86 92h172l-20-22h-132z" fill="#2a2a2a"/><path d="M-86 92h172" stroke="#e0b04a" stroke-width="3"/>`
+  +`<rect x="-46" y="56" width="92" height="16" fill="#fbf7ee"/><rect x="-46" y="66" width="92" height="5" fill="#e0b04a"/>`
+  +`<path d="M-72 58h144l-22-24h-100z" fill="#2a2a2a"/><path d="M-72 58h144" stroke="#e0b04a" stroke-width="3"/>`
+  +`<path d="M-72 58q-10-2-14-10M72 58q10-2 14-10M-86 92q-10-2-14-10M86 92q10-2 14-10" stroke="#2a2a2a" stroke-width="4" fill="none" stroke-linecap="round"/>`
+  +`<rect x="-6" y="24" width="12" height="10" fill="#e0b04a"/><circle cy="22" r="4" fill="#e0b04a"/>`
+  +[[-58,100],[58,100],[-46,64],[46,64]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#ffd84a"/>`).join('')
+  +`</g>`
+  +[[200,90],[340,40],[236,150],[380,180]].map(([x,y])=>`<path d="M${x} ${y-6}l1.6 4.4l4.4 1.6l-4.4 1.6l-1.6 4.4l-1.6-4.4l-4.4-1.6l4.4-1.6z" fill="#fff" opacity=".9"/>`).join('');
+ },
+};
+const STOPS=[
+ {k:'asakusa',city:'asakusa',r:'浅草',place:'浅草 · Asakusa',name:'雷門',en:'Kaminarimon Gate',mark:'門',col:'#c8241f',steps:[
+  L('関東に着いたよ！まずは東京の浅草。大きな赤いちょうちんが見えるね！','Kantō ni tsuita yo! Mazu wa Tōkyō no Asakusa. Ōkina akai chōchin ga mieru ne!','We made it to Kanto! First, Asakusa in Tokyo. See the big red lantern?',['でっかい！','Dekkai!','Huge!']),
+  L('この門は「雷門」。「雷」＋「門」で、かみなりの門なんだ。','Kono mon wa "Kaminarimon". "Kaminari" + "mon" de, kaminari no mon nanda.','This gate is "Kaminarimon": "kaminari" (thunder) + "mon" (gate), the Thunder Gate.',['雷＋門','Kaminari + mon','Thunder + gate'],eq(['⚡','雷','kaminari','thunder'],['🚪','門','mon','gate'],['🏮','雷門','Kaminarimon','Thunder Gate'],[['雷門は浅草寺の入り口','Kaminarimon is the entrance to Sensō-ji Temple'],['ちょうちんの重さは約700kg','The lantern weighs about 700 kg'],['門をくぐると「仲見世」のお店がならぶ','Behind the gate, the Nakamise shopping street begins'],['人形焼きやせんべいを食べ歩きできる','You can snack on ningyōyaki cakes and rice crackers']])),
+  Q('「門」は英語でどれ？','"Mon" wa eigo de dore?','Which English word is "mon"?',['門は？','Mon wa?','Mon?'],[
+   {jp:'Gate',en:'もん · mon',ok:1,r:['正解！「門」は gate。雷門をくぐってみよう！','Seikai! "Mon" wa gate. Kaminarimon o kugutte miyō!','Correct! "Mon" means gate. Let\'s walk through Kaminarimon!',['正解！','Seikai!','Correct!']]},
+   {jp:'Bridge',en:'はし · hashi',r:['bridge は「橋」。答えは gate だよ。','Bridge wa "hashi". Kotae wa gate da yo.','Bridge is "hashi". The answer is gate.',['ちがうよ','Chigau yo','Not quite']]},
+   {jp:'Window',en:'まど · mado',r:['window は「窓」。正しくは gate！','Window wa "mado". Tadashiku wa gate!','Window is "mado". The right answer is gate!',['おしい！','Oshii!','So close!']]}])]},
+ {k:'tower',city:'tower',r:'タワー',place:'東京タワー · Tokyo Tower',name:'東京タワー',en:'Tokyo Tower',mark:'塔',col:'#e0432f',steps:[
+  L('東京タワーに来たよ！赤と白で、夕方はとってもきれい。','Tōkyō Tawā ni kita yo! Aka to shiro de, yūgata wa tottemo kirei.','We\'re at Tokyo Tower! Red and white, and so pretty in the evening.',['きれい！','Kirei!','Pretty!']),
+  L('「東京」は「東」＋「京」。東にある都、という意味なんだ。','"Tōkyō" wa "tō" + "kyō". Higashi ni aru miyako, to iu imi nanda.','"Tokyo" is "tō" (east) + "kyō" (capital): the eastern capital.',['東＋京','Tō + kyō','East + capital'],eq(['🧭','東','tō / higashi','east'],['🏯','京','kyō','capital'],['🗼','東京','Tōkyō','eastern capital'],[['むかしの都・京都より東にあるから「東京」','It\'s east of the old capital Kyoto, so it\'s "Tokyo"'],['東京タワーの高さは333メートル','Tokyo Tower is 333 meters tall'],['展望台から富士山が見える日もある','On clear days you can see Mt. Fuji from the deck'],['夜はライトアップでオレンジ色に光る','At night it glows orange']])),
+  Q('「東」は英語でどれ？','"Higashi" wa eigo de dore?','Which English word is "higashi"?',['東は？','Higashi wa?','East?'],[
+   {jp:'East',en:'ひがし · higashi',ok:1,r:['そのとおり！「東」は east。太陽がのぼる方だね。','Sono tōri! "Higashi" wa east. Taiyō ga noboru hō da ne.','Exactly! "Higashi" is east, where the sun rises.',['そのとおり！','Sono tōri!','Exactly!']]},
+   {jp:'West',en:'にし · nishi',r:['west は「西」。答えは east だよ。','West wa "nishi". Kotae wa east da yo.','West is "nishi". The answer is east.',['ブッブー','Bubbū','Buzz!']]},
+   {jp:'North',en:'きた · kita',r:['north は「北」。正しくは east！','North wa "kita". Tadashiku wa east!','North is "kita". The right answer is east!',['うーん','Ūn','Hmm']]}])]},
+ {k:'shibuya',city:'shibuya',r:'渋谷',place:'渋谷 · Shibuya',name:'スクランブル交差点',en:'Shibuya Crossing',mark:'渋',col:'#2f3a8f',steps:[
+  L('渋谷のスクランブル交差点！信号が青になると、人がいっせいに歩き出すよ。','Shibuya no sukuranburu kōsaten! Shingō ga ao ni naru to, hito ga issei ni arukidasu yo.','Shibuya Crossing! When the light turns green, everyone starts walking at once.',['すごい人！','Sugoi hito!','So many people!']),
+  L('「交差点」は「交差」＋「点」。道がまじわるところだよ。','"Kōsaten" wa "kōsa" + "ten". Michi ga majiwaru tokoro da yo.','"Kōsaten" is "kōsa" (crossing) + "ten" (point): where roads meet.',['交差＋点','Kōsa + ten','Cross + point'],eq(['✖️','交差','kōsa','crossing'],['📍','点','ten','point'],['🚦','交差点','kōsaten','intersection'],[['一度に約3000人がわたることもある','Up to about 3,000 people cross at once'],['駅の前には忠犬ハチ公の像がある','The statue of the loyal dog Hachikō is by the station'],['「ハチ公前」は人気の待ち合わせ場所','"In front of Hachikō" is a popular meeting spot'],['人にぶつかったら「すみません」','If you bump into someone, say "sumimasen"']])),
+  Q('人ごみで人にぶつかっちゃった！何て言う？','Hitogomi de hito ni butsukacchatta! Nan te iu?','You bumped into someone in the crowd! What do you say?',['何て言う？','Nan te iu?','What do you say?'],[
+   {jp:'すみません',en:'sumimasen · Excuse me / Sorry',ok:1,r:['大正解！「すみません」は、あやまる時にも、人をよぶ時にも使えるよ。','Daiseikai! "Sumimasen" wa, ayamaru toki ni mo, hito o yobu toki ni mo tsukaeru yo.','Totally right! "Sumimasen" works for saying sorry and for getting someone\'s attention.',['大正解！','Daiseikai!','Totally right!']]},
+   {jp:'いただきます',en:'itadakimasu · (before eating)',r:['それは食べる前のことば。答えは「すみません」！','Sore wa taberu mae no kotoba. Kotae wa "sumimasen"!','That\'s what you say before eating. The answer is "sumimasen"!',['ざんねん！','Zannen!','Too bad!']]},
+   {jp:'おやすみ',en:'oyasumi · Good night',r:['「おやすみ」はねる前。正しくは「すみません」！','"Oyasumi" wa neru mae. Tadashiku wa "sumimasen"!','"Oyasumi" is for bedtime. The right answer is "sumimasen"!',['はずれ〜','Hazure~','Miss!']]}])]},
+ {k:'kamakura',city:'kamakura',r:'大仏',place:'鎌倉 · Kamakura',name:'鎌倉の大仏',en:'Great Buddha of Kamakura',mark:'仏',col:'#4a7a75',steps:[
+  L('神奈川県の鎌倉に来たよ。大きな大仏さま！外にすわっているんだよ。','Kanagawa-ken no Kamakura ni kita yo. Ōkina daibutsu-sama! Soto ni suwatte iru n da yo.','We\'re in Kamakura, Kanagawa. The huge Great Buddha! He sits outdoors.',['おおきい！','Ōkii!','Big!']),
+  L('「大仏」は「大」＋「仏」。大きなほとけさまのことだよ。','"Daibutsu" wa "dai" + "butsu". Ōkina hotoke-sama no koto da yo.','"Daibutsu" is "dai" (big) + "butsu" (Buddha): a giant Buddha statue.',['大＋仏','Dai + butsu','Big + Buddha'],eq(['🐘','大','dai / ōkii','big'],['🙏','仏','butsu / hotoke','Buddha'],['🗿','大仏','daibutsu','Great Buddha'],[['高さは約11メートル、重さは約121トン','About 11 m tall and 121 tonnes'],['むかしは大きなお堂の中にあった','He used to sit inside a big hall'],['大仏の中に入ることもできる','You can even go inside the statue'],['近くの海では、サーフィンをする人も','People surf at the beach nearby']])),
+  Q('「大」は英語でどれ？','"Dai" wa eigo de dore?','Which English word is "dai"?',['大は？','Dai wa?','Dai?'],[
+   {jp:'Big',en:'おおきい · ōkii',ok:1,r:['ピンポン！「大」は big。大仏は本当に大きいね！','Pinpon! "Dai" wa big. Daibutsu wa hontō ni ōkii ne!','Ding ding! "Dai" means big. The Great Buddha really is big!',['ピンポン！','Pinpon!','Ding ding!']]},
+   {jp:'Small',en:'ちいさい · chiisai',r:['small は「小」。答えは big だよ。','Small wa "shō". Kotae wa big da yo.','Small is "shō". The answer is big.',['ちがうよ','Chigau yo','Not quite']]},
+   {jp:'Old',en:'ふるい · furui',r:['old は「古い」。正しくは big！','Old wa "furui". Tadashiku wa big!','Old is "furui". The right answer is big!',['あと少し！','Ato sukoshi!','Almost!']]}])]},
+ {k:'nikko',city:'nikko',r:'日光',place:'日光東照宮 · Nikko',name:'日光東照宮',en:'Toshogu Shrine, Nikko',mark:'光',col:'#c99a2a',steps:[
+  L('最後は栃木県の日光！東照宮の門だよ。金色がピカピカ！','Saigo wa Tochigi-ken no Nikkō! Tōshōgū no mon da yo. Kin-iro ga pikapika!','Last stop: Nikko in Tochigi! This is the gate of Toshogu Shrine. The gold is sparkling!',['ピカピカ！','Pikapika!','Sparkling!']),
+  L('「日光」は「日」＋「光」。「日」は sun、「光」は light だよ。','"Nikkō" wa "hi" + "hikari". "Hi" wa sun, "hikari" wa light da yo.','"Nikko" is "hi" (sun) + "hikari" (light): sunlight.',['日＋光','Hi + hikari','Sun + light'],eq(['☀️','日','hi','sun'],['✨','光','hikari','light'],['🌄','日光','Nikkō','sunlight'],[['東照宮は、徳川家康をまつる神社','Toshogu Shrine honors Tokugawa Ieyasu'],['陽明門には、金色のかざりがたくさんある','The Yomeimon gate has lots of gold decorations'],['日光の神社とお寺は、世界遺産','The shrines and temples of Nikko are a World Heritage Site'],['秋は、紅葉がとてもきれい','The autumn leaves are beautiful']])),
+  Q('「光」は英語でどれ？','"Hikari" wa eigo de dore?','Which English word is "hikari"?',['光は？','Hikari wa?','Hikari?'],[
+   {jp:'Light',en:'光 · hikari',ok:1,r:['正解！光は light。日光は sunlight だね！','Seikai! Hikari wa light. Nikkō wa sunlight da ne!','Correct! Hikari is light. Nikko means sunlight!',['正解！','Seikai!','Correct!']]},
+   {jp:'Water',en:'水 · mizu',r:['water は「水」。答えは light だよ。','Water wa "mizu". Kotae wa light da yo.','Water is "mizu". The answer is light.',['おしい！','Oshii!','So close!']]},
+   {jp:'Tree',en:'木 · ki',r:['tree は「木」。正しくは light！','Tree wa "ki". Tadashiku wa light!','Tree is "ki". The right answer is light!',['ざんねん！','Zannen!','Too bad!']]}]),
+  C('関東の旅、どうだった？','Kantō no tabi, dō datta?','How was the Kanto trip?',['どうだった？','Dō datta?','How was it?'],[
+   {jp:'たのしかった！',en:'tanoshikatta! · It was fun!',r:['よかった！町もお寺も大仏も神社も、ぜんぶ見られたね。','Yokatta! Machi mo otera mo daibutsu mo, zenbu mirareta ne.','Great! We saw the city, temples, the Great Buddha and a shrine.',['たのしい！','Tanoshii!','Fun!']]},
+   {jp:'また来たい！',en:'mata kitai! · I want to come again!',r:['うれしい！つぎは横浜や秋葉原もいいよ。','Ureshii! Tsugi wa Yokohama ya Akihabara mo ii yo.','Yay! Next time, Yokohama and Akihabara are great too.',['うれしい！','Ureshii!','I\'m happy!']]}]),
+  L('また別の地方にも行こうね。','Mata betsu no chihō ni mo ikō ne.','Let\'s visit another region next time, okay?',['またね！','Mata ne!','See you!'])]}
+];
+
+const $=id=>document.getElementById(id);
+let gi=0,si=-1,step=0,score=0,quizN=0,t0=0,tick=null,stamps=[];
+const N=STOPS.length;
+$('h1').textContent=R.h1;
+$('route').style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`;
+document.querySelector('.book')||0;
+const stampSvg=(s,gold)=>`<circle cx="40" cy="40" r="34" fill="none" stroke="${gold?'#c99a2a':s.col}" stroke-width="5"/><circle cx="40" cy="40" r="27" fill="none" stroke="${gold?'#c99a2a':s.col}" stroke-width="1.5"/><text x="40" y="52" font-size="32" font-weight="900" text-anchor="middle" fill="${gold?'#c99a2a':s.col}" font-family="serif">${s.mark}</text>`;
+const SL=[['のスタンプ、ゲット！','no sutanpu, getto!','You got the {} stamp!',['ゲット！','Getto!','Got it!']],['のスタンプも、もらったよ！','no sutanpu mo, moratta yo!','You also got the {} stamp!',['もらった！','Moratta!','Got one!']],['のスタンプ、ばっちり！','no sutanpu, bacchiri!','The {} stamp. Perfect!',['ばっちり！','Bacchiri!','Perfect!']],['のスタンプも、ゲット！','no sutanpu mo, getto!','The {} stamp is yours too!',['いいね！','Ii ne!','Nice!']]];
+const SL_NEAR=['のスタンプで、あとひとつ！','no sutanpu de, ato hitotsu!','The {} stamp! Just one more to go!',['やったね！','Yatta ne!','We did it!']];
+const SL_LAST=['のスタンプで、ぜんぶそろった！','no sutanpu de, zenbu sorotta!','The {} stamp completes the set!',['そろった！','Sorotta!','All complete!']];
+function route(){$('route').innerHTML=STOPS.map((s,i)=>`<div class="${i<si?'done':i===si?'now':''}"><i></i>${s.r}</div>`).join('')}
+function clock(){const s=Math.floor((Date.now()-t0)/1000);$('clock').textContent=''}
+function speak(jp,ro,en,w){const wd=$('word');wd.classList.remove('on');if(w){$('wj').textContent=w[0];$('wr').textContent=w[1];$('we').textContent=w[2]||'';requestAnimationFrame(()=>requestAnimationFrame(()=>wd.classList.add('on')))}for(const[k,v]of[['jp',jp],['ro',ro],['en',en]])$(k).textContent=v||'';const g=$('guide');g.classList.add('pop');setTimeout(()=>g.classList.remove('pop'),300)}
+function btns(list){$('acts').innerHTML='';list.forEach(([html,fn,cls])=>{const b=document.createElement('button');b.className='btn'+(cls?' '+cls:'');b.innerHTML=html;b.addEventListener('click',fn);$('acts').appendChild(b)});$('acts').firstChild?.focus({preventScroll:true})}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function setScene(k,place){$('bg').innerHTML=BG[k]();$('place').textContent=place}
+function title(){
+ setScene('start','Japan');si=-1;route();$('clock').textContent='';$('stamp').classList.remove('on');$('who').textContent='ガイドをえらんでね';
+ speak(...R.hello);
+ $('extra').innerHTML=`<div class="pick" id="pick">${GUIDES.map((g,i)=>`<button data-i="${i}" aria-pressed="${i===gi}"><img src="${g.img}" alt="">${g.name}</button>`).join('')}</div>`;
+ $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gi=+b.dataset.i;$('gimg').src=GUIDES[gi].img;$('gimg').alt='ガイドの'+GUIDES[gi].name;[...$('pick').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('gimg').src=GUIDES[gi].img;
+ btns([['出発する！<small>Start the trip</small>',intro]])}
+function intro(){
+ $('extra').innerHTML='';const gn=GUIDES[gi].name;$('who').textContent=gn;score=0;quizN=0;stamps=[];t0=Date.now();clearInterval(tick);tick=setInterval(clock,500);clock();
+ speak(`こんにちは！わたしは${gn}。今日は${R.ja}を案内するね。`,`Konnichiwa! Watashi wa ${gn}. Kyō wa ${R.ro} o annai suru ne.`,`Hi! I'm ${gn}. Today I'll show you around ${R.en}.`,['こんにちは！','Konnichiwa!','Hello!']);
+ btns([['つぎへ ▶',()=>{$('extra').innerHTML=japanMap();speak(...R.ready);btns([['いこう！<small>Let\'s go!</small>',()=>goStop(0)]])}]])}
+function goStop(i){si=i;step=0;const s=STOPS[i];route();setScene(s.k,s.place);$('stamp').classList.remove('on');run()}
+function run(){
+ const s=STOPS[si],st=s.steps[step];
+ $('extra').innerHTML='';
+ if(!st){finishStop();return}
+ if(st.t==='line'){speak(st.jp,st.ro,st.en,st.w);if(st.html)$('extra').innerHTML=st.html;else if(step===0&&s.city)$('extra').innerHTML=zoomMap(s.city);btns([['つぎへ ▶',()=>{step++;run()}]]);return}
+ speak(st.jp,st.ro,st.en,st.w);if(st.t==='quiz')quizN++;
+ btns(st.opts.map(o=>[`${esc(o.jp)}<small>${esc(o.en)}</small>`,()=>{if(st.t==='quiz'&&o.ok){score++;s.gold=1}speak(...o.r);btns([['つぎへ ▶',()=>{step++;run()}]])},'opt']))}
+function finishStop(){
+ const s=STOPS[si];stamps[si]=!!s.gold;$('stamp').innerHTML=stampSvg(s,s.gold);requestAnimationFrame(()=>$('stamp').classList.add('on'));
+ const c=si===N-1?SL_LAST:si===N-2?SL_NEAR:SL[si%SL.length];speak(s.name+c[0],s.name+' '+c[1],c[2].replace('{}',s.en),c[3]);
+ btns([[si<N-1?`つぎの場所へ ▶<small>Next: ${esc(STOPS[si+1].en)}</small>`:'旅のおわりへ ▶',()=>si<N-1?goStop(si+1):ending()]])}
+function ending(){
+ clearInterval(tick);const sec=Math.floor((Date.now()-t0)/1000);si=N;route();setScene('start','旅のおわり');$('stamp').classList.remove('on');
+ speak(`${R.ja}、ぜんぶ回れたね！ありがとう！`,`${R.ro}, zenbu mawareta ne! Arigatō!`,`We made it all around ${R.en}! Thank you!`,['ありがとう！','Arigatō!','Thank you!']);
+ $('extra').innerHTML=`<div class="book" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${STOPS.map((s,i)=>`<svg viewBox="0 0 80 80" role="img" aria-label="${s.name}のスタンプ">${stampSvg(s,stamps[i])}</svg>`).join('')}</div>
+ <p class="result">クイズ ${score} / ${quizN} 正解</p>
+ <p class="note">金色のスタンプは、クイズに正解した場所です。</p>`;
+ $('acts').innerHTML=`<a class="btn" href="./">ほかの旅をえらぶ<small>Choose another trip</small></a>`;
+ const b=document.createElement('button');b.className='btn opt';b.innerHTML='もう一度旅する<small>Play again</small>';b.addEventListener('click',()=>{STOPS.forEach(s=>delete s.gold);title()});$('acts').appendChild(b)}
+title();
+}
+</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>

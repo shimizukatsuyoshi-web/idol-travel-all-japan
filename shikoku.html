@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#3a7bd5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="All Japan">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Idol Travel · Shikoku 四国</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fde7ee,#1b1830);--ink:light-dark(#22264a,#f4eef6);--card:light-dark(#ffffff,#2a2645);
+--soft:light-dark(#6a6c8c,#b9b4cf);--line:light-dark(#f3c4d3,#4a4468);--red:#e0432f;--pink:#ef6f96;--indigo:#2f3a8f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+.app{max-width:540px;margin:0 auto;padding:12px 12px 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.home{flex:none;display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 12px;border-radius:17px;background:#fff;color:inherit;text-decoration:none;font-weight:900;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.home+h1{margin-right:auto;white-space:nowrap;font-size:clamp(16px,5.2vw,22px)}
+h1{font-size:26px;line-height:1.1;margin:0;font-weight:900}
+.clock{font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.route{display:grid;gap:4px;margin:10px 0}
+.route div{text-align:center;font-size:13px;font-weight:700;color:var(--soft);line-height:1.2}
+.route i{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:3px}
+.route .done i{background:var(--pink)}.route .now i{background:var(--red)}.route .now{color:var(--ink)}
+.stage{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#cfe6f7;box-shadow:0 6px 0 light-dark(#f3c4d3,#0f0d1d)}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.place{position:absolute;right:12px;bottom:10px;background:rgba(255,255,255,.92);color:#22264a;border-radius:999px;padding:3px 12px;font-weight:900;font-size:14px;white-space:nowrap}
+.guide{position:absolute;left:12px;bottom:-4px;width:28%;max-width:150px;aspect-ratio:1;border-radius:18px 18px 0 0;overflow:hidden;border:4px solid #fff;border-bottom:0;background:#fff;transition:transform .35s}
+.guide img{width:100%;height:100%;object-fit:cover;display:block}
+.guide.pop{transform:translateY(-6px)}
+.word{position:absolute;left:12px;top:10px;max-width:50%;background:#fff;color:#22264a;border-radius:18px;padding:6px 14px 7px;box-shadow:0 4px 0 rgba(34,38,74,.18);opacity:0;transform:scale(.6);transform-origin:left bottom;transition:.25s cubic-bezier(.3,1.5,.5,1)}
+.word.on{opacity:1;transform:none}
+.word::before{content:"";position:absolute;left:34px;bottom:-13px;border-style:solid;border-color:#fff transparent transparent;border-width:14px 9px 0}
+.word b{display:block;font-size:clamp(17px,5vw,26px);font-weight:900;line-height:1.2;white-space:nowrap}
+.word em{display:block;font-size:14px;font-weight:700;font-style:normal;color:#e0432f;line-height:1.25}
+.word span{display:block;font-size:13px;color:#6a6c8c;font-style:italic}
+.stamp{position:absolute;right:14px;bottom:46px;width:74px;height:74px;opacity:0;transform:scale(1.8) rotate(-20deg);transition:.35s cubic-bezier(.3,1.5,.5,1)}
+.stamp.on{opacity:1;transform:scale(1) rotate(-8deg)}
+.talk{margin-top:14px;background:var(--card);border-radius:20px;padding:14px 16px 16px;border:2px solid var(--line)}
+.who{font-size:13px;font-weight:900;color:var(--pink)}
+.jp{font-size:20px;font-weight:900;line-height:1.4;margin:2px 0 4px;text-wrap:pretty}
+.ro{font-size:14px;color:var(--soft);font-style:italic;margin:0}
+.en{font-size:15px;margin:2px 0 0}
+.acts{display:grid;gap:8px;margin-top:14px}
+.btn{font:inherit;font-weight:900;font-size:17px;min-height:50px;border:0;border-radius:16px;padding:10px 16px;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 4px 0 #a52a1c;text-align:center}
+.btn small{display:block;font-weight:500;font-size:13px;opacity:.9}
+.btn.opt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);text-align:left}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a52a1c}
+.btn:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pick button{font:inherit;font-weight:900;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px;cursor:pointer}
+.pick button[aria-pressed=true]{border-color:var(--red)}
+.pick img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px}
+.book{display:grid;gap:6px;margin:12px 0}
+.book svg{width:100%;height:auto}
+.result{font-size:18px;font-weight:900;margin:6px 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+a.btn{display:block;text-decoration:none}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;margin-top:12px;text-align:center}
+.eq figure{margin:0;border:2px solid var(--line);border-radius:14px;padding:6px 2px}
+.eq .ic{display:block;font-size:34px;line-height:1.2}
+.eq b{display:block;font-size:17px;font-weight:900}
+.eq span{display:block;font-size:13px;color:var(--soft);font-style:italic}
+.eq small{display:block;font-size:13px;color:var(--red);font-weight:700}
+.eq i{font-style:normal;font-weight:900;font-size:20px;color:var(--red)}
+.facts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.facts li{border-left:4px solid var(--red);padding:2px 0 2px 10px;font-weight:700}
+.facts span{display:block;font-size:13px;color:var(--soft);font-weight:500}
+.pan{margin-top:12px;color:var(--ink)}.pan svg{width:100%;height:auto;display:block}
+@media(prefers-reduced-motion:reduce){.word,.stamp,.guide{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><a class="home" href="./" aria-label="Menu">‹ MENU</a><h1 id="h1"></h1><span class="clock" id="clock"></span></header>
+  <div class="route" id="route"></div>
+  <div class="stage" id="stage">
+    <svg id="bg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <span class="place" id="place">Japan</span>
+    <div class="guide" id="guide"><img id="gimg" src="g1.jpg" alt="ガイドのMIKU"></div>
+    <div class="word" id="word"><b id="wj"></b><span id="wr"></span><em id="we"></em></div>
+    <svg class="stamp" id="stamp" viewBox="0 0 80 80" aria-hidden="true"></svg>
+  </div>
+  <div class="talk" aria-live="polite">
+    <div class="who" id="who">MIKU</div>
+    <p class="jp" id="jp"></p>
+    <p class="ro" id="ro"></p>
+    <p class="en" id="en"></p>
+    <div id="extra"></div>
+    <div class="acts" id="acts"></div>
+  </div>
+</div>
+<script>
+{
+const PLAY='https://play.google.com/store/apps/details?id=com.jpstudy';
+const GUIDES=[{img:'g1.jpg',name:'MIKU'},{img:'g2.jpg',name:'RUI'}];
+// ---------- 絵の部品 ----------
+const sky=(a,b)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="250" fill="url(#sk)"/>`;
+const dots=(n,c,r,h)=>Array.from({length:n},(_,i)=>`<circle cx="${(i*47)%400}" cy="${(i*31)%(h||210)}" r="${r||(i%3?1.8:2.8)}" fill="${c||'#fff'}"/>`).join('');
+const fig=(ic,k,r,e)=>`<figure><span class="ic" aria-hidden="true">${ic}</span><b>${k}</b><span>${r}</span><small>${e}</small></figure>`;
+const eq=(a,b,c,facts)=>`<div class="eq" role="img" aria-label="${a[1]}（${a[3]}）＋${b[1]}（${b[3]}）＝${c[1]}">${fig(...a)}<i>＋</i>${fig(...b)}<i>＝</i>${fig(...c)}</div><ul class="facts">${facts.map(([j,e])=>`<li>${j}<span>${e}</span></li>`).join('')}</ul>`;
+const L=(jp,ro,en,w,html)=>({t:'line',jp,ro,en,w,html});
+const Q=(jp,ro,en,w,opts)=>({t:'quiz',jp,ro,en,w,opts});
+const C=(jp,ro,en,w,opts)=>({t:'choice',jp,ro,en,w,opts});
+// ---------- 日本地図 ----------
+const JP={
+ hokkaido:'M205 30L235 18L262 40L288 36L272 62L246 72L232 90L218 72L200 62Z',
+ tohoku:'M222 96L238 100L246 130L240 148L222 150L214 128L214 104Z',
+ kanto:'M222 150L240 148L238 168L226 182L210 178L206 160Z',
+ chubu:'M214 128L222 150L206 160L210 178L196 188L178 190L172 166L176 150L192 138L206 120Z',
+ kinki:'M172 166L178 190L176 198L160 198L146 190L142 174L156 164Z',
+ chugoku:'M142 174L146 190L120 188L98 186L78 184L62 188L56 178L76 168L100 164L124 162Z',
+ shikoku:'M100 198L140 196L152 208L134 218L110 216L96 208Z',
+ kyushu:'M48 194L68 192L76 208L70 232L54 246L38 234L34 212Z',
+ okinawa:'M8 252L14 248L16 254L10 258Z M22 244L26 240L28 246Z'
+};
+const japanMap=()=>`<div class="pan" role="img" aria-label="日本地図：${R.mapLabel}の位置"><svg viewBox="0 0 300 262" aria-hidden="true"><rect x="2" y="232" width="34" height="28" rx="4" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"/>${Object.entries(JP).map(([k,d])=>`<path d="${d}" fill="${R.hl.includes(k)?'#e0432f':'#cfd6e4'}" stroke="#fff" stroke-width="1.5"/>`).join('')}<path d="M${R.mapLine[0]} ${R.mapLine[1]}L${R.mapLine[2]} ${R.mapLine[3]+4}" stroke="currentColor" stroke-width="1.5"/><text x="${R.mapLine[2]}" y="${R.mapLine[3]}" font-size="17" font-weight="900" fill="currentColor" text-anchor="${R.mapLine[2]>R.mapLine[0]?'start':'end'}">${R.mapLabel.split(' ')[0]}<tspan x="${R.mapLine[2]}" dy="17" font-size="13" font-weight="700">${R.mapLabel.split(' ').slice(1).join(' ')}</tspan></text><text x="40" y="250" font-size="13" fill="currentColor" opacity=".7">沖縄</text></svg></div>`;
+const zoomMap=c=>{const [j,e,x,y,left,lp]=R.cities[c];const lx=lp?lp[0]:x<150?x+60:x-60,ly=lp?lp[1]:y<130?y+40:y-40,anc=lx>x?'start':'end';
+ return `<div class="pan" role="img" aria-label="日本地図：${j}の位置"><svg viewBox="0 0 300 262" aria-hidden="true"><rect x="2" y="232" width="34" height="28" rx="4" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"/>${Object.entries(JP).map(([k,d])=>`<path d="${d}" fill="${R.hl.includes(k)?'#f6c2b9':'#cfd6e4'}" stroke="#fff" stroke-width="1.5"/>`).join('')}${c==='okinawa'?'':'<text x="40" y="250" font-size="13" fill="currentColor" opacity=".7">沖縄</text>'}<path d="M${x} ${y}L${lx} ${ly}" stroke="currentColor" stroke-width="1.5"/><circle cx="${x}" cy="${y}" r="5" fill="#e0432f" stroke="#fff" stroke-width="2"/><text x="${lx}" y="${ly+(ly>y?14:-4)}" text-anchor="${anc}" font-size="17" font-weight="900" fill="currentColor">${j}<tspan x="${lx}" dy="16" font-size="13" font-weight="700">${e}</tspan></text></svg></div>`};
+const R={ja:'四国',ro:'Shikoku',en:'Shikoku',h1:'四国の旅',hl:['shikoku'],mapLabel:'四国 Shikoku',mapLine:[124,208,150,236],
+ zoom:[86,182,76,46],
+ cities:{kagawa:['香川','Kagawa',130,201],tokushima:['徳島','Tokushima',145,209],ehime:['松山','Matsuyama',104,205,1],kochi:['高知','Kochi',124,214],shimanami:['しまなみ海道','Shimanami',112,194]},
+ hello:['いっしょに四国を旅しよう！','Issho ni Shikoku o tabi shiyō!','Let\'s travel around Shikoku together!',['よろしくね！','Yoroshiku ne!','Nice to meet you!']],
+ ready:['四国の4つの県と、海の道。5か所をめぐるよ。じゅんびはいい？','Shikoku no yottsu no ken to, umi no michi. Gokasho o meguru yo. Junbi wa ii?','Shikoku\'s four prefectures and a road over the sea: 5 spots. Ready?',['いこう！','Ikō!','Let\'s go!']]};
+const BG={
+ start:()=>sky('#9fd3f5','#f0f8ff')+`<rect y="150" width="400" height="100" fill="#4f8fc8"/><path d="M40 160Q120 120 220 150T380 150Q300 190 200 180T40 160Z" fill="#7fb07a"/>${dots(10,'#cfe6f7',1.5,250).replace(/cy="(\d+)"/g,(m,v)=>`cy="${150+v%90}"`)}`,
+ kagawa:()=>sky('#ffe8c8','#fff8ee')+`<rect y="170" width="400" height="80" fill="#c89a6a"/><rect x="176" y="34" width="214" height="30" fill="#2a3a5a"/><text x="283" y="56" font-size="20" font-weight="900" text-anchor="middle" fill="#fff">さぬきうどん</text><g transform="translate(280 175)"><path d="M-80 0h160q-10 50-80 50t-80-50z" fill="#f4f4f0" stroke="#2a3a5a" stroke-width="4"/><ellipse cx="0" cy="2" rx="74" ry="9" fill="#e8c890"/>${[-40,-20,0,20,40].map(x=>`<path d="M${x-12} 2q6-10 12 0t12 0" stroke="#fff8e8" stroke-width="6" fill="none"/>`).join('')}<circle cx="34" cy="-2" r="9" fill="#4f8a3a"/><path d="M70-40l-60 40M80-34l-60 40" stroke="#b8742e" stroke-width="4" stroke-linecap="round"/></g>`,
+ tokushima:()=>sky('#141a40','#3a3a70')+`${dots(20,'#fff',1.2,100)}<path d="M0 60h400" stroke="#3a2a2a" stroke-width="2"/>${[30,90,150,210,270,330,390].map(x=>`<rect x="${x-12}" y="60" width="24" height="32" rx="10" fill="#ffd84a"/>`).join('')}<rect y="200" width="400" height="50" fill="#5a4a3a"/>${[170,230,290,350].map((x,i)=>`<g transform="translate(${x} 200)"><path d="M-12 0l4-40h16l4 40z" fill="${['#2f3a8f','#e0432f','#2f3a8f','#e0432f'][i]}"/><circle cy="-50" r="9" fill="#f2c9a0"/><path d="M-16-58q16-14 32 0z" fill="#e8c890"/><path d="M-8-34l-${18+i*2}-${14+i*4}M8-34l${18}-${20-i*3}" stroke="#f2c9a0" stroke-width="5" stroke-linecap="round"/></g>`).join('')}`,
+ ehime:()=>sky('#bfe3fb','#fff6ec')+`<path d="M0 140Q120 110 220 130T400 120V250H0Z" fill="#6f9a5a"/><g transform="translate(240 200)"><rect x="-90" y="-60" width="180" height="60" fill="#c8a06a"/><path d="M-106-60h212l-24-24h-164z" fill="#5a4a3a"/><rect x="-50" y="-112" width="100" height="30" fill="#c8a06a"/><path d="M-66-112h132l-20-20h-92z" fill="#5a4a3a"/><rect x="-14" y="-152" width="28" height="22" fill="#e0b04a"/><path d="M-22-152h44l-22-16z" fill="#5a4a3a"/><path d="M-30-30q-4-14 0-24M0-30q-4-14 0-24M30-30q-4-14 0-24" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/></g>${[[345,178],[372,192],[372,164]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="16" fill="#ff9a2a"/><path d="M${x} ${y-16}l4-6" stroke="#4f8a3a" stroke-width="3"/>`).join('')}`,
+ kochi:()=>sky('#8ccbf2','#eef8ff')+`<rect y="150" width="400" height="100" fill="#2f7ab8"/>${Array.from({length:10},(_,i)=>`<path d="M${(i*61)%380} ${165+(i*19)%60}q12-8 24 0" stroke="#cfe6f7" stroke-width="3" fill="none"/>`).join('')}<path d="M0 210Q100 190 200 215T400 205V250H0Z" fill="#f2e4c0"/><g transform="translate(300 150)"><rect x="-20" y="0" width="40" height="60" fill="#8a8a8a"/><rect x="-12" y="-60" width="24" height="60" rx="6" fill="#4a4a5a"/><circle cy="-70" r="11" fill="#5a5a6a"/><path d="M12-48l20 10" stroke="#4a4a5a" stroke-width="8" stroke-linecap="round"/></g><g transform="translate(200 214)"><rect x="-50" y="-8" width="100" height="16" rx="6" fill="#fff"/>${[-36,-18,0,18,36].map(x=>`<rect x="${x-8}" y="-18" width="16" height="12" rx="2" fill="#c8241f"/><rect x="${x-8}" y="-18" width="16" height="4" fill="#6a2a2a"/>`).join('')}</g>`,
+ shimanami:()=>sky('#9fd3f5','#f2fbff')+`<rect y="160" width="400" height="90" fill="#3f8fc8"/>${[[40,165,60],[250,170,80],[380,165,50]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="26" fill="#6f9a5a"/>`).join('')}<g stroke="#fff" stroke-width="3" fill="none"><path d="M0 120h400"/>${[90,200,310].map(x=>`<path d="M${x} 60v80M${x-90} 120L${x} 62L${x+90} 120"/>`).join('')}</g><g transform="translate(150 112)"><circle cx="-12" cy="0" r="8" fill="none" stroke="#2a2a3a" stroke-width="2.5"/><circle cx="12" cy="0" r="8" fill="none" stroke="#2a2a3a" stroke-width="2.5"/><path d="M-12 0l8-10h12l4 10M-4-10l-2-6" stroke="#e0432f" stroke-width="2.5" fill="none"/><circle cx="2" cy="-22" r="4" fill="#f2c9a0"/><path d="M0-18l-2 10" stroke="#2f3a8f" stroke-width="4"/></g>`
+};
+const STOPS=[
+ {k:'kagawa',city:'kagawa',r:'香川',place:'香川 · Kagawa',name:'さぬきうどん',en:'Sanuki udon, Kagawa',mark:'麺',col:'#2a3a5a',steps:[
+  L('四国に着いたよ！まずは香川県。ここは「うどん県」ってよばれてるんだ。','Shikoku ni tsuita yo! Mazu wa Kagawa-ken. Koko wa "udon-ken" tte yobareteru n da.','We made it to Shikoku! First, Kagawa. People call it "Udon Prefecture".',['うどん！','Udon!','Udon!']),
+  L('「うどん県」は「うどん」＋「県」。それくらい、うどんが大好きな県なんだよ。','"Udon-ken" wa "udon" + "ken". Sore kurai, udon ga daisuki na ken nanda yo.','"Udon-ken" is "udon" + "ken" (prefecture): that\'s how much they love udon.',['うどん＋県','Udon + ken','Udon + prefecture'],eq(['🍜','うどん','udon','thick noodles'],['🗾','県','ken','prefecture'],['😋','うどん県','udon-ken','Udon Prefecture'],[['香川のうどんは「さぬきうどん」','Kagawa\'s udon is called "Sanuki udon"'],['コシがあって、もちもち','It\'s firm and chewy'],['1ぱい300円くらいで食べられる店も','Some shops serve a bowl for around 300 yen'],['朝ごはんにうどんを食べる人も多い','Many people even eat udon for breakfast']])),
+  C('どっちのうどんにする？','Docchi no udon ni suru?','Which udon will you have?',['どれにする？','Dore ni suru?','Which one?'],[
+   {jp:'かけうどん',en:'kake udon · In hot broth',r:['あったかいスープで、ほっとするね。','Attakai sūpu de, hotto suru ne.','Warm broth, so comforting.',['ほっ','Hotto','Ahh']]},
+   {jp:'ざるうどん',en:'zaru udon · Cold, with dipping sauce',r:['つめたくて、つるつる！コシがよくわかるよ。','Tsumetakute, tsurutsuru! Koshi ga yoku wakaru yo.','Cold and slippery! You can really feel the chewiness.',['つるつる！','Tsurutsuru!','Slurp!']]}])]},
+ {k:'tokushima',city:'tokushima',r:'徳島',place:'徳島 · Tokushima',name:'阿波おどり',en:'Awa Odori dance',mark:'踊',col:'#e0432f',steps:[
+  L('徳島県に来たよ！夏は「阿波おどり」で町中がおどるんだ。','Tokushima-ken ni kita yo! Natsu wa "Awa Odori" de machijū ga odoru n da.','We\'re in Tokushima! In summer the whole town dances the Awa Odori.',['おどろう！','Odorō!','Let\'s dance!']),
+  L('「阿波おどり」は「阿波」＋「おどり」。阿波は徳島のむかしの名前だよ。','"Awa Odori" wa "Awa" + "odori". Awa wa Tokushima no mukashi no namae da yo.','"Awa Odori" is "Awa" + "odori" (dance). Awa is Tokushima\'s old name.',['阿波＋おどり','Awa + odori','Awa + dance'],eq(['🏮','阿波','Awa','old name of Tokushima'],['💃','おどり','odori','dance'],['🎶','阿波おどり','Awa Odori','Awa dance'],[['400年以上つづくお祭り','The festival has gone on for over 400 years'],['毎年8月に100万人以上が見に来る','Over a million people come every August'],['「おどる阿呆に見る阿呆、同じ阿呆ならおどらにゃそんそん」','"Dancers are fools, watchers are fools; if you\'re a fool either way, why not dance?"'],['見ている人も、さそわれて一緒におどれる','Watchers often get invited to join in']])),
+  Q('「おどり」は英語でどれ？','"Odori" wa eigo de dore?','Which English word is "odori"?',['おどりは？','Odori wa?','Odori?'],[
+   {jp:'Dance',en:'おどり · odori',ok:1,r:['正解！「おどり」は dance。いっしょにおどろう！','Seikai! "Odori" wa dance. Issho ni odorō!','Correct! "Odori" is dance. Let\'s dance together!',['正解！','Seikai!','Correct!']]},
+   {jp:'Song',en:'うた · uta',r:['song は「歌」。答えは dance だよ。','Song wa "uta". Kotae wa dance da yo.','Song is "uta". The answer is dance.',['ちがうよ','Chigau yo','Not quite']]},
+   {jp:'Drum',en:'たいこ · taiko',r:['drum は「たいこ」。正しくは dance！','Drum wa "taiko". Tadashiku wa dance!','Drum is "taiko". The right answer is dance!',['おしい！','Oshii!','So close!']]}])]},
+ {k:'ehime',city:'ehime',r:'愛媛',place:'松山 · Dōgo Onsen',name:'道後温泉',en:'Dōgo Onsen, Ehime',mark:'湯',col:'#d8742a',steps:[
+  L('愛媛県の道後温泉に来たよ。日本でいちばん古いと言われる温泉なんだ。','Ehime-ken no Dōgo Onsen ni kita yo. Nihon de ichiban furui to iwareru onsen nanda.','We\'re at Dōgo Onsen in Ehime, said to be Japan\'s oldest hot spring.',['ぽかぽか','Pokapoka','Toasty!']),
+  L('「温泉」は「温」＋「泉」。あたたかい水がわき出るところだよ。','"Onsen" wa "on" + "sen". Atatakai mizu ga wakideru tokoro da yo.','"Onsen" is "on" (warm) + "sen" (spring): where warm water bubbles up.',['温＋泉','On + sen','Warm + spring'],eq(['🔥','温','on / atatakai','warm'],['⛲','泉','sen / izumi','spring'],['♨️','温泉','onsen','hot spring'],[['道後温泉は3000年の歴史があると言われる','Dōgo Onsen is said to be 3,000 years old'],['アニメ映画のお湯屋のモデルとも言われる','It\'s said to have inspired a famous anime bathhouse'],['愛媛はみかんの名産地','Ehime is famous for mandarin oranges'],['おふろのあとは、みかんジュース！','After the bath, mandarin juice!']])),
+  Q('「泉」は英語でどれ？','"Izumi" wa eigo de dore?','Which English word is "izumi"?',['泉は？','Izumi wa?','Izumi?'],[
+   {jp:'Spring (water)',en:'いずみ · izumi',ok:1,r:['大正解！「泉」は spring。温泉はあたたかい spring だね。','Daiseikai! "Izumi" wa spring. Onsen wa atatakai spring da ne.','Totally right! "Izumi" is a spring, and an onsen is a warm one.',['大正解！','Daiseikai!','Totally right!']]},
+   {jp:'Snow',en:'ゆき · yuki',r:['snow は「雪」。答えは spring だよ。','Snow wa "yuki". Kotae wa spring da yo.','Snow is "yuki". The answer is spring.',['ざんねん！','Zannen!','Too bad!']]},
+   {jp:'Mountain',en:'やま · yama',r:['mountain は「山」。正しくは spring！','Mountain wa "yama". Tadashiku wa spring!','Mountain is "yama". The right answer is spring!',['はずれ〜','Hazure~','Miss!']]}])]},
+ {k:'kochi',city:'kochi',r:'高知',place:'桂浜 · Katsurahama',name:'カツオのたたき',en:'Seared bonito, Kochi',mark:'鰹',col:'#2f6fb0',steps:[
+  L('高知県の桂浜に来たよ！太平洋がひろーい。坂本龍馬の像もあるよ。','Kōchi-ken no Katsurahama ni kita yo! Taiheiyō ga hirōi. Sakamoto Ryōma no zō mo aru yo.','We\'re at Katsurahama in Kochi! The Pacific is so wide. There\'s a statue of Sakamoto Ryōma too.',['ひろーい！','Hirōi!','So wide!']),
+  L('「カツオのたたき」は「カツオ」＋「たたき」。外だけさっと焼いた、カツオの料理だよ。','"Katsuo no tataki" wa "katsuo" + "tataki". Soto dake satto yaita, katsuo no ryōri da yo.','"Katsuo no tataki" is "katsuo" (bonito) + "tataki" (seared): bonito seared only on the outside.',['カツオ＋たたき','Katsuo + tataki','Bonito + seared'],eq(['🐟','カツオ','katsuo','bonito'],['🔥','たたき','tataki','seared'],['🍣','カツオのたたき','katsuo no tataki','seared bonito'],[['高知の人はカツオが大好き','People in Kochi love bonito'],['わらの火で、一気に焼く','It\'s seared fast over a straw fire'],['塩やポン酢、にんにくと食べる','Eaten with salt or ponzu and garlic'],['坂本龍馬は、日本を変えた高知のヒーロー','Sakamoto Ryōma is Kochi\'s hero who helped change Japan']])),
+  Q('「カツオ」は英語でどれ？','"Katsuo" wa eigo de dore?','Which English word is "katsuo"?',['カツオは？','Katsuo wa?','Katsuo?'],[
+   {jp:'Bonito',en:'かつお · katsuo',ok:1,r:['そのとおり！「カツオ」は bonito。かつおぶしもカツオからできるよ。','Sono tōri! "Katsuo" wa bonito. Katsuobushi mo katsuo kara dekiru yo.','Exactly! "Katsuo" is bonito. Bonito flakes are made from it too.',['そのとおり！','Sono tōri!','Exactly!']]},
+   {jp:'Salmon',en:'さけ · sake',r:['salmon は「さけ」。答えは bonito だよ。','Salmon wa "sake". Kotae wa bonito da yo.','Salmon is "sake". The answer is bonito.',['ブッブー','Bubbū','Buzz!']]},
+   {jp:'Tuna',en:'まぐろ · maguro',r:['tuna は「まぐろ」。正しくは bonito！','Tuna wa "maguro". Tadashiku wa bonito!','Tuna is "maguro". The right answer is bonito!',['うーん','Ūn','Hmm']]}])]},
+ {k:'shimanami',city:'shimanami',r:'しまなみ',place:'しまなみ海道 · Shimanami Kaidō',name:'しまなみ海道',en:'Shimanami Kaidō',mark:'島',col:'#3a8fb8',steps:[
+  L('最後は、しまなみ海道！島と島を橋でつないだ道を、自転車で走るよ。','Saigo wa, Shimanami Kaidō! Shima to shima o hashi de tsunaida michi o, jitensha de hashiru yo.','Last stop: the Shimanami Kaidō! We\'ll cycle across bridges linking island to island.',['気持ちいい！','Kimochi ii!','Feels great!']),
+  L('「しまなみ」は「島」＋「並み」。島がならんでいる様子だよ。','"Shimanami" wa "shima" + "nami". Shima ga narande iru yōsu da yo.','"Shimanami" is "shima" (island) + "nami" (row): islands in a row.',['島＋並み','Shima + nami','Island + row'],eq(['🏝️','島','shima','island'],['🔢','並み','nami','row'],['🌉','しまなみ','Shimanami','row of islands'],[['愛媛と広島をむすぶ、約70kmの道','A road of about 70 km linking Ehime and Hiroshima'],['自転車専用の道があって、世界中から人が来る','It has a bike lane, and cyclists come from all over the world'],['とちゅうで自転車をかりたり返したりできる','You can rent and return bikes along the way'],['橋の上から見る海がとてもきれい','The sea looks beautiful from the bridges']])),
+  Q('「島」は英語でどれ？','"Shima" wa eigo de dore?','Which English word is "shima"?',['島は？','Shima wa?','Shima?'],[
+   {jp:'Island',en:'しま · shima',ok:1,r:['ピンポン！「島」は island。島から島へ、自転車の旅！','Pinpon! "Shima" wa island. Shima kara shima e, jitensha no tabi!','Ding ding! "Shima" is island. A bike trip from island to island!',['ピンポン！','Pinpon!','Ding ding!']]},
+   {jp:'Bridge',en:'はし · hashi',r:['bridge は「橋」。答えは island だよ。','Bridge wa "hashi". Kotae wa island da yo.','Bridge is "hashi". The answer is island.',['おしい！','Oshii!','So close!']]},
+   {jp:'Boat',en:'ふね · fune',r:['boat は「船」。正しくは island！','Boat wa "fune". Tadashiku wa island!','Boat is "fune". The right answer is island!',['あと少し！','Ato sukoshi!','Almost!']]}]),
+  C('四国の旅、どうだった？','Shikoku no tabi, dō datta?','How was the Shikoku trip?',['どうだった？','Dō datta?','How was it?'],[
+   {jp:'たのしかった！',en:'tanoshikatta! · It was fun!',r:['よかった！うどんも温泉も、おどりも楽しめたね。','Yokatta! Udon mo onsen mo, odori mo tanoshimeta ne.','Great! Udon, hot springs and dancing, we enjoyed it all.',['たのしい！','Tanoshii!','Fun!']]},
+   {jp:'また来たい！',en:'mata kitai! · I want to come again!',r:['うれしい！つぎは金刀比羅宮の石段にも登ろう。','Ureshii! Tsugi wa Kotohiragū no ishidan ni mo noborō.','Yay! Next time let\'s climb the stone steps of Kotohira-gū.',['うれしい！','Ureshii!','I\'m happy!']]}]),
+  L('また別の地方にも行こうね。','Mata betsu no chihō ni mo ikō ne.','Let\'s visit another region next time, okay?',['またね！','Mata ne!','See you!'])]}
+];
+
+const $=id=>document.getElementById(id);
+let gi=0,si=-1,step=0,score=0,quizN=0,t0=0,tick=null,stamps=[];
+const N=STOPS.length;
+$('h1').textContent=R.h1;
+$('route').style.gridTemplateColumns=`repeat(${N},minmax(0,1fr))`;
+document.querySelector('.book')||0;
+const stampSvg=(s,gold)=>`<circle cx="40" cy="40" r="34" fill="none" stroke="${gold?'#c99a2a':s.col}" stroke-width="5"/><circle cx="40" cy="40" r="27" fill="none" stroke="${gold?'#c99a2a':s.col}" stroke-width="1.5"/><text x="40" y="52" font-size="32" font-weight="900" text-anchor="middle" fill="${gold?'#c99a2a':s.col}" font-family="serif">${s.mark}</text>`;
+const SL=[['のスタンプ、ゲット！','no sutanpu, getto!','You got the {} stamp!',['ゲット！','Getto!','Got it!']],['のスタンプも、もらったよ！','no sutanpu mo, moratta yo!','You also got the {} stamp!',['もらった！','Moratta!','Got one!']],['のスタンプ、ばっちり！','no sutanpu, bacchiri!','The {} stamp. Perfect!',['ばっちり！','Bacchiri!','Perfect!']],['のスタンプも、ゲット！','no sutanpu mo, getto!','The {} stamp is yours too!',['いいね！','Ii ne!','Nice!']]];
+const SL_NEAR=['のスタンプで、あとひとつ！','no sutanpu de, ato hitotsu!','The {} stamp! Just one more to go!',['やったね！','Yatta ne!','We did it!']];
+const SL_LAST=['のスタンプで、ぜんぶそろった！','no sutanpu de, zenbu sorotta!','The {} stamp completes the set!',['そろった！','Sorotta!','All complete!']];
+function route(){$('route').innerHTML=STOPS.map((s,i)=>`<div class="${i<si?'done':i===si?'now':''}"><i></i>${s.r}</div>`).join('')}
+function clock(){const s=Math.floor((Date.now()-t0)/1000);$('clock').textContent=''}
+function speak(jp,ro,en,w){const wd=$('word');wd.classList.remove('on');if(w){$('wj').textContent=w[0];$('wr').textContent=w[1];$('we').textContent=w[2]||'';requestAnimationFrame(()=>requestAnimationFrame(()=>wd.classList.add('on')))}for(const[k,v]of[['jp',jp],['ro',ro],['en',en]])$(k).textContent=v||'';const g=$('guide');g.classList.add('pop');setTimeout(()=>g.classList.remove('pop'),300)}
+function btns(list){$('acts').innerHTML='';list.forEach(([html,fn,cls])=>{const b=document.createElement('button');b.className='btn'+(cls?' '+cls:'');b.innerHTML=html;b.addEventListener('click',fn);$('acts').appendChild(b)});$('acts').firstChild?.focus({preventScroll:true})}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function setScene(k,place){$('bg').innerHTML=BG[k]();$('place').textContent=place}
+function title(){
+ setScene('start','Japan');si=-1;route();$('clock').textContent='';$('stamp').classList.remove('on');$('who').textContent='ガイドをえらんでね';
+ speak(...R.hello);
+ $('extra').innerHTML=`<div class="pick" id="pick">${GUIDES.map((g,i)=>`<button data-i="${i}" aria-pressed="${i===gi}"><img src="${g.img}" alt="">${g.name}</button>`).join('')}</div>`;
+ $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gi=+b.dataset.i;$('gimg').src=GUIDES[gi].img;$('gimg').alt='ガイドの'+GUIDES[gi].name;[...$('pick').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('gimg').src=GUIDES[gi].img;
+ btns([['出発する！<small>Start the trip</small>',intro]])}
+function intro(){
+ $('extra').innerHTML='';const gn=GUIDES[gi].name;$('who').textContent=gn;score=0;quizN=0;stamps=[];t0=Date.now();clearInterval(tick);tick=setInterval(clock,500);clock();
+ speak(`こんにちは！わたしは${gn}。今日は${R.ja}を案内するね。`,`Konnichiwa! Watashi wa ${gn}. Kyō wa ${R.ro} o annai suru ne.`,`Hi! I'm ${gn}. Today I'll show you around ${R.en}.`,['こんにちは！','Konnichiwa!','Hello!']);
+ btns([['つぎへ ▶',()=>{$('extra').innerHTML=japanMap();speak(...R.ready);btns([['いこう！<small>Let\'s go!</small>',()=>goStop(0)]])}]])}
+function goStop(i){si=i;step=0;const s=STOPS[i];route();setScene(s.k,s.place);$('stamp').classList.remove('on');run()}
+function run(){
+ const s=STOPS[si],st=s.steps[step];
+ $('extra').innerHTML='';
+ if(!st){finishStop();return}
+ if(st.t==='line'){speak(st.jp,st.ro,st.en,st.w);if(st.html)$('extra').innerHTML=st.html;else if(step===0&&s.city)$('extra').innerHTML=zoomMap(s.city);btns([['つぎへ ▶',()=>{step++;run()}]]);return}
+ speak(st.jp,st.ro,st.en,st.w);if(st.t==='quiz')quizN++;
+ btns(st.opts.map(o=>[`${esc(o.jp)}<small>${esc(o.en)}</small>`,()=>{if(st.t==='quiz'&&o.ok){score++;s.gold=1}speak(...o.r);btns([['つぎへ ▶',()=>{step++;run()}]])},'opt']))}
+function finishStop(){
+ const s=STOPS[si];stamps[si]=!!s.gold;$('stamp').innerHTML=stampSvg(s,s.gold);requestAnimationFrame(()=>$('stamp').classList.add('on'));
+ const c=si===N-1?SL_LAST:si===N-2?SL_NEAR:SL[si%SL.length];speak(s.name+c[0],s.name+' '+c[1],c[2].replace('{}',s.en),c[3]);
+ btns([[si<N-1?`つぎの場所へ ▶<small>Next: ${esc(STOPS[si+1].en)}</small>`:'旅のおわりへ ▶',()=>si<N-1?goStop(si+1):ending()]])}
+function ending(){
+ clearInterval(tick);const sec=Math.floor((Date.now()-t0)/1000);si=N;route();setScene('start','旅のおわり');$('stamp').classList.remove('on');
+ speak(`${R.ja}、ぜんぶ回れたね！ありがとう！`,`${R.ro}, zenbu mawareta ne! Arigatō!`,`We made it all around ${R.en}! Thank you!`,['ありがとう！','Arigatō!','Thank you!']);
+ $('extra').innerHTML=`<div class="book" style="grid-template-columns:repeat(${N},minmax(0,1fr))">${STOPS.map((s,i)=>`<svg viewBox="0 0 80 80" role="img" aria-label="${s.name}のスタンプ">${stampSvg(s,stamps[i])}</svg>`).join('')}</div>
+ <p class="result">クイズ ${score} / ${quizN} 正解</p>
+ <p class="note">金色のスタンプは、クイズに正解した場所です。</p>`;
+ $('acts').innerHTML=`<a class="btn" href="./">ほかの旅をえらぶ<small>Choose another trip</small></a>`;
+ const b=document.createElement('button');b.className='btn opt';b.innerHTML='もう一度旅する<small>Play again</small>';b.addEventListener('click',()=>{STOPS.forEach(s=>delete s.gold);title()});$('acts').appendChild(b)}
+title();
+}
+</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>

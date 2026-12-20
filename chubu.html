@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="theme-color" content="#3a7bd5">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="All Japan">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Idol Travel · Chubu 中部</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fde7ee,#1b1830);--ink:light-dark(#22264a,#f4eef6);--card:light-dark(#ffffff,#2a2645);
+--soft:light-dark(#6a6c8c,#b9b4cf);--line:light-dark(#f3c4d3,#4a4468);--red:#e0432f;--pink:#ef6f96;--indigo:#2f3a8f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+.app{max-width:540px;margin:0 auto;padding:12px 12px 28px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.home{flex:none;display:inline-flex;align-items:center;justify-content:center;height:34px;padding:0 12px;border-radius:17px;background:#fff;color:inherit;text-decoration:none;font-weight:900;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.home+h1{margin-right:auto;white-space:nowrap;font-size:clamp(16px,5.2vw,22px)}
+h1{font-size:26px;line-height:1.1;margin:0;font-weight:900}
+.clock{font-weight:700;color:var(--soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.route{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:10px 0}
+.route div{text-align:center;font-size:13px;font-weight:700;color:var(--soft)}
+.route i{display:block;height:6px;border-radius:3px;background:var(--line);margin-bottom:3px}
+.route .done i{background:var(--pink)}.route .now i{background:var(--red)}.route .now{color:var(--ink)}
+.stage{position:relative;aspect-ratio:16/10;border-radius:20px;overflow:hidden;background:#cfe6f7;box-shadow:0 6px 0 light-dark(#f3c4d3,#0f0d1d)}
+.stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.place{position:absolute;right:12px;bottom:10px;background:rgba(255,255,255,.92);color:#22264a;border-radius:999px;padding:3px 12px;font-weight:900;font-size:14px;white-space:nowrap}
+.guide{position:absolute;left:12px;bottom:-4px;width:28%;max-width:150px;aspect-ratio:1;border-radius:18px 18px 0 0;overflow:hidden;border:4px solid #fff;border-bottom:0;background:#fff;transition:transform .35s}
+.guide img{width:100%;height:100%;object-fit:cover;display:block}
+.guide.pop{transform:translateY(-6px)}
+.word{position:absolute;left:12px;top:10px;max-width:50%;background:#fff;color:#22264a;border-radius:18px;padding:6px 14px 7px;box-shadow:0 4px 0 rgba(34,38,74,.18);opacity:0;transform:scale(.6);transform-origin:left bottom;transition:.25s cubic-bezier(.3,1.5,.5,1)}
+.word.on{opacity:1;transform:none}
+.word::before{content:"";position:absolute;left:34px;bottom:-13px;border-style:solid;border-color:#fff transparent transparent;border-width:14px 9px 0}
+.word b{display:block;font-size:clamp(17px,5vw,26px);font-weight:900;line-height:1.2;white-space:nowrap}
+.word em{display:block;font-size:14px;font-weight:700;font-style:normal;color:#e0432f;line-height:1.25}
+.word span{display:block;font-size:13px;color:#6a6c8c;font-style:italic}
+.stamp{position:absolute;right:14px;bottom:46px;width:74px;height:74px;opacity:0;transform:scale(1.8) rotate(-20deg);transition:.35s cubic-bezier(.3,1.5,.5,1)}
+.stamp.on{opacity:1;transform:scale(1) rotate(-8deg)}
+.talk{margin-top:14px;background:var(--card);border-radius:20px;padding:14px 16px 16px;border:2px solid var(--line)}
+.who{font-size:13px;font-weight:900;color:var(--pink)}
+.jp{font-size:20px;font-weight:900;line-height:1.4;margin:2px 0 4px;text-wrap:pretty}
+.ro{font-size:14px;color:var(--soft);font-style:italic;margin:0}
+.en{font-size:15px;margin:2px 0 0}
+.acts{display:grid;gap:8px;margin-top:14px}
+.btn{font:inherit;font-weight:900;font-size:17px;min-height:50px;border:0;border-radius:16px;padding:10px 16px;cursor:pointer;background:var(--red);color:#fff;box-shadow:0 4px 0 #a52a1c;text-align:center}
+.btn small{display:block;font-weight:500;font-size:13px;opacity:.9}
+.btn.opt{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);text-align:left}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #a52a1c}
+.btn:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pick button{font:inherit;font-weight:900;color:var(--ink);background:var(--card);border:3px solid var(--line);border-radius:18px;padding:8px;cursor:pointer}
+.pick button[aria-pressed=true]{border-color:var(--red)}
+.pick img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px}
+.book{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0}
+.book svg{width:100%;height:auto}
+.result{font-size:18px;font-weight:900;margin:6px 0}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+a.btn{display:block;text-decoration:none}
+.eq{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:4px;margin-top:12px;text-align:center}
+.eq figure{margin:0;border:2px solid var(--line);border-radius:14px;padding:6px 2px}
+.eq4{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1.5fr);gap:2px}
+.eq4 b{font-size:16px;white-space:nowrap}
+.eq svg.wide{width:60px}
+.eq svg{width:48px;height:48px}
+.eq b{display:block;font-size:17px;font-weight:900}
+.eq span{display:block;font-size:13px;color:var(--soft);font-style:italic}
+.eq small{display:block;font-size:13px;color:var(--red);font-weight:700}
+.eq i{font-style:normal;font-weight:900;font-size:20px;color:var(--red)}
+.facts{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.facts li{border-left:4px solid var(--red);padding:2px 0 2px 10px;font-weight:700}
+.pan{margin-top:12px;color:var(--ink)}.pan svg{width:100%;height:auto;display:block}
+.facts span{display:block;font-size:13px;color:var(--soft);font-weight:500}
+@media(prefers-reduced-motion:reduce){.word,.stamp,.guide{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header><a class="home" href="./" aria-label="Menu">‹ MENU</a><h1>中部地方の旅</h1><span class="clock" id="clock"></span></header>
+  <div class="route" id="route"></div>
+  <div class="stage" id="stage">
+    <svg id="bg" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+    <span class="place" id="place">Japan</span>
+    <div class="guide" id="guide"><img id="gimg" src="g1.jpg" alt="ガイドのMIKU"></div>
+    <div class="word" id="word"><b id="wj"></b><span id="wr"></span><em id="we"></em></div>
+    <svg class="stamp" id="stamp" viewBox="0 0 80 80" aria-hidden="true"></svg>
+  </div>
+  <div class="talk" aria-live="polite">
+    <div class="who" id="who">MIKU</div>
+    <p class="jp" id="jp"></p>
+    <p class="ro" id="ro"></p>
+    <p class="en" id="en"></p>
+    <div id="extra"></div>
+    <div class="acts" id="acts"></div>
+  </div>
+</div>
+<script>
+{
+const PLAY='https://play.google.com/store/apps/details?id=com.jpstudy';
+const GUIDES=[{img:'g1.jpg',name:'MIKU',label:'MIKU'},{img:'g2.jpg',name:'RUI',label:'RUI'}];
+// ---------- 背景の絵 ----------
+const sky=(a,b)=>`<defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="400" height="250" fill="url(#sk)"/>`;
+const BG={
+ start:()=>sky('#bfe3fb','#fde7ee')+`<path d="M0 150 Q100 110 200 140 T400 130 V250 H0Z" fill="#8cc47a"/><path d="M0 190 Q200 170 400 190 V250 H0Z" fill="#7ab06a"/>`,
+ fuji:()=>sky('#8ccbf2','#e6f5ff')+`<path d="M120 180 L270 40 L400 170 V180Z" fill="#5b7cc4"/><path d="M232 76 L270 40 L306 74 L292 82 L280 72 L270 84 L258 72 L246 82Z" fill="#fff"/><rect y="176" width="400" height="74" fill="#5aa9d6"/><path d="M160 180 L270 236 L380 180Z" fill="#7fb9e0" opacity=".6"/><path d="M0 176 Q60 160 130 176Z" fill="#6aa864"/>${Array.from({length:8},(_,i)=>`<ellipse cx="${(i*67)%400}" cy="${(i*41)%120+10}" rx="4" ry="2.6" fill="#ffc2d4"/>`).join('')}`,
+ tea:()=>sky('#bfe3fb','#eef8ff')+`<path d="M220 120 L300 50 L380 120Z" fill="#9ab4d0"/><path d="M286 62 L300 50 L314 62 L306 66 L300 60 L294 66Z" fill="#fff"/><path d="M0 130 Q200 100 400 128 V250 H0Z" fill="#7ab06a"/>${[140,165,190,215,240].map(y=>`<path d="M0 ${y} Q200 ${y-24} 400 ${y}" stroke="#3f7a3a" stroke-width="13" fill="none" stroke-linecap="round"/>`).join('')}<g transform="translate(320 200)"><path d="M-26-10h52v22q0 14-14 14h-24q-14 0-14-14z" fill="#e8e0cc"/><ellipse cx="0" cy="-10" rx="26" ry="6" fill="#8cc47a"/><path d="M-10-24q-6-10 0-18M8-24q-6-10 0-18" stroke="#fff" stroke-width="3" fill="none" opacity=".8"/></g>`,
+ tebasaki:()=>sky('#2a1e3a','#5a3a4a')+`<g transform="translate(310 0)"><rect x="-50" y="70" width="100" height="70" fill="#f4f0e0"/><path d="M-64 72h128l-14-16h-100z" fill="#3a4a4a"/><rect x="-36" y="36" width="72" height="22" fill="#f4f0e0"/><path d="M-48 38h96l-12-14h-72z" fill="#3a4a4a"/><path d="M-34 24q-6-12 4-16q-2 8 6 10zM34 24q6-12-4-16q2 8-6 10z" fill="#ffd84a"/></g><rect y="160" width="400" height="90" fill="#6a4a2a"/><rect y="160" width="400" height="8" fill="#8a6a4a"/><g transform="translate(260 200)"><ellipse cx="0" cy="8" rx="80" ry="18" fill="#fff"/>${[[-44,0,-20],[-14,-4,10],[16,0,-10],[44,-2,20]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-16 4 Q-18-10 0-12 Q16-12 18 2 Q4 10-16 4z" fill="#b8642a"/><path d="M-10-4l4 2M2-6l3 3M10-2l3 2" stroke="#3a1a0a" stroke-width="2"/></g>`).join('')}</g>`,
+ soba:()=>sky('#9fd3f5','#eaf6ff')+`<path d="M0 140 L60 60 L110 120 L170 40 L240 120 L300 50 L360 110 L400 80 V170 H0Z" fill="#6f8aa8"/><path d="M48 76L60 60L72 76L66 80L60 74L54 80Z M156 58L170 40L184 58L176 62L170 56L164 62Z M288 66L300 50L312 66L306 70L300 64L294 70Z" fill="#fff"/><path d="M0 170 Q200 150 400 170 V250 H0Z" fill="#7ab06a"/><g transform="translate(300 200)"><rect x="-60" y="-4" width="120" height="16" rx="3" fill="#b8844a"/><rect x="-56" y="-14" width="112" height="12" rx="2" fill="#d8b878"/>${[-40,-28,-16,-4,8,20,32].map(x=>`<path d="M${x}-14q4-8 8 0t8 0" stroke="#8a7a5a" stroke-width="3" fill="none"/>`).join('')}<path d="M40-30l40-30M46-24l40-30" stroke="#6a4a2a" stroke-width="3" stroke-linecap="round"/></g>`,
+ oden:()=>sky('#1a2040','#3a3a6a')+`<rect x="0" y="40" width="120" height="210" fill="#2a2040"/>${[30,70].map(x=>`<rect x="${x}" y="60" width="24" height="30" fill="#ffd84a" opacity=".7"/>`).join('')}<rect y="170" width="400" height="80" fill="#5a3a2a"/><g transform="translate(290 180)"><rect x="-80" y="-30" width="160" height="50" rx="6" fill="#9a9aa0"/><rect x="-74" y="-26" width="148" height="10" fill="#c88a3a"/>${[[-50,-34,'#fff','egg'],[-16,-36,'#f0e8d0','daikon'],[20,-34,'#d8b070','konnyaku'],[54,-38,'#e0432f','kani']].map(([x,y,c,t])=>t==='egg'?`<ellipse cx="${x}" cy="${y}" rx="12" ry="14" fill="#f4e8c8"/>`:t==='daikon'?`<rect x="${x-14}" y="${y-8}" width="28" height="16" rx="6" fill="${c}"/>`:t==='kani'?`<ellipse cx="${x}" cy="${y}" rx="18" ry="12" fill="${c}"/><circle cx="${x-6}" cy="${y-4}" r="2" fill="#fff"/>`:`<path d="M${x-12} ${y+8}l12-20l12 20z" fill="#8a7a6a"/>`).join('')}<path d="M-30-60q-6-14 0-26M10-62q-6-14 0-26" stroke="#fff" stroke-width="3" fill="none" opacity=".5"/></g>${Array.from({length:24},(_,i)=>`<circle cx="${(i*53)%400}" cy="${(i*29)%160}" r="2" fill="#fff"/>`).join('')}`
+};
+// ---------- 図と解説 ----------
+const fig=(svg,k,r,e,c)=>`<figure><svg ${c?'class="wide" viewBox="0 0 64 48"':'viewBox="0 0 48 48"'} aria-hidden="true">${svg}</svg><b>${k}</b><span>${r}</span><small>${e}</small></figure>`;
+const eq=(label,parts,sym,four)=>`<div class="eq${four?' eq4':''}" role="img" aria-label="${label}">${parts.map((p,i)=>p+(i<parts.length-1?`<i>${sym?sym:(i===parts.length-2?'＝':'＋')}</i>`:'')).join('')}</div>`;
+const facts=a=>`<ul class="facts">${a.map(([j,e])=>`<li>${j}<span>${e}</span></li>`).join('')}</ul>`;
+const MT=`<path d="M2 42L24 8L46 42z" fill="#5b7cc4"/><path d="M15 22L24 8L33 22L28 25L24 20L20 25z" fill="#fff"/>`;
+const ICON={
+ fujiw:`<text x="24" y="32" text-anchor="middle" font-size="20" font-weight="900" fill="#2f3a8f">FUJI</text>`,
+ yama:`<path d="M2 42L24 8L46 42z" fill="#6fa06a"/>`,
+ fujisan:MT,
+ green:`<rect x="8" y="8" width="32" height="32" rx="6" fill="#3f8a4a"/>`,
+ tea:`<path d="M10 18h28v14q0 10-10 10h-8q-10 0-10-10z" fill="#e8e0cc"/><ellipse cx="24" cy="18" rx="14" ry="4" fill="#8cc47a"/>`,
+ ryokucha:`<path d="M10 18h28v14q0 10-10 10h-8q-10 0-10-10z" fill="#e8e0cc"/><ellipse cx="24" cy="18" rx="14" ry="4" fill="#3f8a4a"/><path d="M18 12q-3-5 0-9M28 12q-3-5 0-9" stroke="#9ab4d0" stroke-width="2" fill="none"/>`,
+ hand:`<path d="M14 44V22q0-3 3-3t3 3v6V10q0-3 3-3t3 3v16V8q0-3 3-3t3 3v18V12q0-3 3-3t3 3v20q0 12-12 12z" fill="#f2c9a0"/>`,
+ wing:`<path d="M6 30Q10 10 40 6Q34 14 38 16Q30 20 34 24Q24 28 26 32Q14 36 6 30z" fill="#f4f0e8" stroke="#b8b0a0" stroke-width="1.5"/>`,
+ tip:`<path d="M6 24h28" stroke="#6a6c8c" stroke-width="3"/><path d="M30 14l12 10-12 10z" fill="#e0432f"/>`,
+ tebasaki:`<path d="M8 30 Q4 12 22 10 Q40 8 42 24 Q26 36 8 30z" fill="#b8642a"/><path d="M14 20l5 2M24 16l4 4M32 20l4 2" stroke="#3a1a0a" stroke-width="2"/>`,
+ shinshu:`<path d="M4 40L16 16L26 30L34 12L44 40z" fill="#6f8aa8"/><path d="M12 24L16 16L20 24zM30 20L34 12L38 20z" fill="#fff"/>`,
+ soba:`<rect x="6" y="28" width="36" height="8" rx="2" fill="#b8844a"/><rect x="8" y="22" width="32" height="7" rx="2" fill="#d8b878"/>${[11,17,23,29,35].map(x=>`<path d="M${x} 22q2-6 4 0" stroke="#8a7a5a" stroke-width="2" fill="none"/>`).join('')}`,
+ shinshusoba:`<path d="M6 30h36q-2 12-18 12T6 30z" fill="#2a2a2a"/><ellipse cx="24" cy="30" rx="18" ry="4" fill="#8a7a5a"/><path d="M12 30q3-4 6 0t6 0t6 0t6 0" stroke="#d8c8a0" stroke-width="2" fill="none"/><path d="M8 14L16 4L22 12L28 2L36 14z" fill="#6f8aa8"/>`,
+ daikon:`<rect x="10" y="18" width="28" height="18" rx="7" fill="#f0e8d0" stroke="#c8b890" stroke-width="1.5"/><ellipse cx="24" cy="18" rx="14" ry="4" fill="#f8f2e0" stroke="#c8b890" stroke-width="1.5"/>`,
+ egg:`<ellipse cx="24" cy="26" rx="13" ry="16" fill="#e8d0a0"/><ellipse cx="22" cy="22" rx="4" ry="6" fill="#f8ecd0"/>`,
+ kanimen:`<ellipse cx="24" cy="28" rx="18" ry="12" fill="#e0432f"/><ellipse cx="24" cy="28" rx="12" ry="7" fill="#f2d27a"/><circle cx="20" cy="27" r="2" fill="#e07a3a"/><circle cx="27" cy="29" r="2" fill="#e07a3a"/><path d="M8 20l-4-6M40 20l4-6" stroke="#e0432f" stroke-width="3" stroke-linecap="round"/>`
+};
+const FUJI_EQ=eq('富士（Fuji）＋山（mountain）＝富士山',[fig(ICON.fujiw,'富士','Fuji','Fuji'),fig(ICON.yama,'山','san','mountain'),fig(ICON.fujisan,'富士山','Fujisan','Mt. Fuji')])+facts([['高さは3776メートル','It\'s 3,776 meters tall'],['静岡県と山梨県のあいだにある','It sits between Shizuoka and Yamanashi'],['世界遺産','A UNESCO World Heritage Site'],['登れるのは夏のあいだだけ','You can only climb it in summer']]);
+const TEA_EQ=eq('緑（green）＋茶（tea）＝緑茶',[fig(ICON.green,'緑','ryoku','green'),fig(ICON.tea,'茶','cha','tea'),fig(ICON.ryokucha,'緑茶','ryokucha','green tea')])+facts([['静岡は、日本を代表するお茶の産地','Shizuoka is one of Japan\'s top tea regions'],['日本の緑茶には、さとうを入れない','Japanese green tea is drunk without sugar'],['「お茶」の「お」は、ていねいな言い方','The "o" in "ocha" makes it polite'],['熱いので、すこしずつ飲む','It\'s hot, so sip it slowly']]);
+const TEBA_EQ=eq('手（hand）＋羽（wing）＋先（tip）＝手羽先',[fig(ICON.hand,'手','te','hand'),fig(ICON.wing,'羽','ba','wing'),fig(ICON.tip,'先','saki','tip'),fig(ICON.tebasaki,'手羽先','tebasaki','chicken wing')],0,1)+facts([['とり肉の、羽の先のほう','The tip end of a chicken wing'],['名古屋の名物','A Nagoya specialty'],['こしょうがピリッときいている','Spiced with a kick of pepper'],['手で持って食べる','Eaten with your hands']]);
+const SOBA_EQ=eq('信州（Shinshu）＋そば（soba）＝信州そば',[fig(ICON.shinshu,'信州','Shinshū','old name of Nagano'),fig(ICON.soba,'そば','soba','buckwheat noodles'),fig(ICON.shinshusoba,'信州そば','Shinshū soba','Nagano soba')])+facts([['「信州」は長野の昔の名前','"Shinshu" is the old name for Nagano'],['そばは、そばの実の粉から作る','Soba is made from buckwheat flour'],['つめたいそばは、つゆにつけて食べる','Cold soba is dipped in sauce'],['音を立ててすすってもだいじょうぶ','Slurping is fine']]);
+const ODEN_EQ=eq('おでんの具：だいこん、たまご、カニ面',[fig(ICON.daikon,'だいこん','daikon','radish'),fig(ICON.egg,'たまご','tamago','egg'),fig(ICON.kanimen,'カニ面','kanimen','crab shell')],'・')+facts([['おでんは、いろいろな具をだしで煮た料理','Oden is all sorts of things simmered in broth'],['金沢では一年中おでんを出す店がある','In Kanazawa, some shops serve oden all year'],['「カニ面」は金沢ならではの具','"Kanimen" (stuffed crab shell) is a Kanazawa special'],['からしをつけて食べる','Eat it with a dab of mustard']]);
+// ---------- 旅の中身 ----------
+const WEN={'よろしくね！':'Nice to meet you!','こんにちは！':'Hello!','いこう！':'Let\'s go!','高い！':'So high!','富士＋山':'Fuji + mountain','読み方は？':'How to read it?','正解！':'Correct!','おしい！':'So close!','ちがうよ':'Not quite','みどり！':'So green!','緑＋茶':'Green + tea','何を入れる？':'What goes in?','ピンポン！':'Ding ding!','あまくないよ':'It\'s not sweet!','ミルクなし！':'No milk!','パリッ':'Crispy!','手＋羽＋先':'Hand + wing + tip','羽は？':'Ba?','そのとおり！':'Exactly!','ブッブー':'Buzz!','うーん':'Hmm','すずしい！':'Nice and cool!','信州＋そば':'Shinshu + soba','どっちにする？':'Which one?','あったかい！':'Warm!','つめたい！':'Cold!','ふーふー':'Blow to cool it','おでんの具':'Oden toppings','たまごは？':'Tamago?','大正解！':'Totally right!','ざんねん！':'Too bad!','はずれ〜':'Miss!','どうだった？':'How was it?','たのしい！':'Fun!','うれしい！':'I\'m happy!','またね！':'See you!','ゲット！':'Got it!','もらった！':'Got one!','ばっちり！':'Perfect!','やったね！':'We did it!','そろった！':'All complete!','ありがとう！':'Thank you!'};
+const L=(jp,ro,en,w,html)=>({t:'line',jp,ro,en,w,html});
+const STOPS=[
+ {k:'fuji',pref:['shizuoka','yamanashi'],r:'富士山',place:'静岡・山梨 · Mt. Fuji',name:'富士山',en:'Mt. Fuji',mark:'富',col:'#2f5fb0',steps:[
+  L('見て！日本でいちばん高い山、富士山だよ。','Mite! Nihon de ichiban takai yama, Fujisan da yo.','Look! Mt. Fuji, the highest mountain in Japan.',['高い！','Takai!']),
+  L('「富士山」は「富士」＋「山」。名前につくと、「山」は「さん」って読むんだ。','"Fujisan" wa "Fuji" + "san". Namae ni tsuku to, "yama" wa "san" tte yomu n da.','"Fujisan" is "Fuji" + "san". In a mountain\'s name, 山 is read "san".',['富士＋山','Fuji + san'],FUJI_EQ),
+  {t:'quiz',jp:'「富士山」の「山」、ここでは何て読む？',ro:'"Fujisan" no "yama", koko de wa nan te yomu?',en:'How is 山 read in "Fujisan"?',w:['読み方は？','Yomikata wa?'],opts:[
+   {jp:'さん',en:'san',ok:1,r:['正解！「ふじさん」だよ。ひとつだけなら「やま」。','Seikai! "Fujisan" da yo. Hitotsu dake nara "yama".','Correct! It\'s "Fujisan". On its own, 山 is "yama".',['正解！','Seikai!']]},
+   {jp:'やま',en:'yama',r:['ひとつだけなら「やま」。でも富士山では「さん」だよ。','Hitotsu dake nara "yama". Demo Fujisan de wa "san" da yo.','On its own it\'s "yama", but in Fujisan it\'s "san".',['おしい！','Oshii!']]},
+   {jp:'かわ',en:'kawa',r:['「かわ」は「川」。答えは「さん」！','"Kawa" wa "kawa" (river). Kotae wa "san"!','"Kawa" means river. The answer is "san"!',['ちがうよ','Chigau yo']]}]}]},
+ {k:'tea',pref:['shizuoka'],r:'お茶',place:'静岡 · Shizuoka',name:'お茶',en:'Green tea, Shizuoka',mark:'茶',col:'#3f8a4a',steps:[
+  L('静岡に来たよ。お茶の畑が、ずーっと続いてる！','Shizuoka ni kita yo. Ocha no hatake ga, zūtto tsuzuite ru!','We\'re in Shizuoka. The tea fields go on and on!',['みどり！','Midori!']),
+  L('日本のお茶は「緑茶」。「緑」＋「茶」で、緑色のお茶なんだ。','Nihon no ocha wa "ryokucha". "Ryoku" + "cha" de, midori-iro no ocha nanda.','Japanese tea is "ryokucha": "ryoku" (green) + "cha" (tea).',['緑＋茶','Ryoku + cha'],TEA_EQ),
+  {t:'quiz',jp:'日本の緑茶。ふつうは、何を入れて飲む？',ro:'Nihon no ryokucha. Futsū wa, nani o irete nomu?',en:'What do people usually add to Japanese green tea?',w:['何を入れる？','Nani o ireru?'],opts:[
+   {jp:'なにも入れない',en:'nani mo irenai · Nothing',ok:1,r:['ピンポン！そのまま飲むのが日本のスタイル。','Pinpon! Sono mama nomu no ga Nihon no sutairu.','Ding ding! Drinking it plain is the Japanese way.',['ピンポン！','Pinpon!']]},
+   {jp:'さとう',en:'satō · Sugar',r:['緑茶にさとうは入れないよ。答えは「なにも入れない」。','Ryokucha ni satō wa irenai yo. Kotae wa "nani mo irenai".','No sugar in green tea! The answer is "nothing".',['あまくないよ','Amakunai yo']]},
+   {jp:'ミルク',en:'miruku · Milk',r:['ミルクも入れないよ。そのまま飲むんだ。','Miruku mo irenai yo. Sono mama nomu n da.','No milk either. It\'s drunk plain.',['ミルクなし！','Miruku nashi!']]}]}]},
+ {k:'tebasaki',pref:['aichi'],r:'手羽先',place:'名古屋 · Nagoya',name:'手羽先',en:'Tebasaki, Nagoya',mark:'羽',col:'#b8642a',steps:[
+  L('名古屋で手羽先！こしょうがきいてて、パリッと焼けてるよ。','Nagoya de tebasaki! Koshō ga kiite te, paritto yakete ru yo.','Tebasaki in Nagoya! Peppery and crispy.',['パリッ','Pari!']),
+  L('「手羽先」は「手」＋「羽」＋「先」。とり肉の、羽の先のほうなんだ。','"Tebasaki" wa "te" + "ba" + "saki". Toriniku no, hane no saki no hō nanda.','"Tebasaki" is "te" (hand) + "ba" (wing) + "saki" (tip): the tip of a chicken wing.',['手＋羽＋先','Te + ba + saki'],TEBA_EQ),
+  {t:'quiz',jp:'「羽」は英語でどれ？',ro:'"Hane" wa eigo de dore?',en:'Which English word is "hane" (羽)?',w:['羽は？','Hane wa?'],opts:[
+   {jp:'Wing',en:'はね · hane',ok:1,r:['そのとおり！「羽」は wing。鳥の羽だね。','Sono tōri! "Hane" wa wing. Tori no hane da ne.','Exactly! 羽 means wing, like a bird\'s wing.',['そのとおり！','Sono tōri!']]},
+   {jp:'Leg',en:'あし · ashi',r:['leg は「足」。答えは wing だよ。','Leg wa "ashi". Kotae wa wing da yo.','Leg is "ashi". The answer is wing.',['ブッブー','Bubbū']]},
+   {jp:'Tail',en:'しっぽ · shippo',r:['tail は「しっぽ」。正しくは wing！','Tail wa "shippo". Tadashiku wa wing!','Tail is "shippo". The right answer is wing!',['うーん','Ūn']]}]}]},
+ {k:'soba',pref:['nagano'],r:'そば',place:'長野 · Nagano',name:'信州そば',en:'Shinshu soba',mark:'信',col:'#6a5a3a',steps:[
+  L('長野に来たよ。高い山にかこまれて、空気がおいしい！','Nagano ni kita yo. Takai yama ni kakomarete, kūki ga oishii!','We\'re in Nagano, surrounded by tall mountains. The air is so fresh!',['すずしい！','Suzushii!']),
+  L('長野の名物「信州そば」。「信州」は長野の昔の名前なんだ。','Nagano no meibutsu "Shinshū soba". "Shinshū" wa Nagano no mukashi no namae nanda.','Nagano\'s specialty is "Shinshu soba". "Shinshu" is Nagano\'s old name.',['信州＋そば','Shinshū + soba'],SOBA_EQ),
+  {t:'choice',jp:'あたたかいそばと、つめたいそば。どっちにする？',ro:'Atatakai soba to, tsumetai soba. Docchi ni suru?',en:'Warm soba or cold soba. Which one?',w:['どっちにする？','Docchi ni suru?'],opts:[
+   {jp:'あたたかいそば',en:'atatakai soba · Warm soba',r:['からだがポカポカ。あったかいね！','Karada ga pokapoka. Attakai ne!','It warms you right up!',['あったかい！','Attakai!']]},
+   {jp:'つめたいそば',en:'tsumetai soba · Cold soba',r:['つゆにつけて、ツルッ。つめたくておいしい！','Tsuyu ni tsukete, tsurutto. Tsumetakute oishii!','Dip it in the sauce and slurp. Cold and tasty!',['つめたい！','Tsumetai!']]}]}]},
+ {k:'oden',pref:['ishikawa'],r:'おでん',place:'金沢 · Kanazawa',name:'金沢おでん',en:'Kanazawa oden',mark:'金',col:'#8a3a5a',steps:[
+  L('最後は石川の金沢。冬は、あつあつのおでんが人気！','Saigo wa Ishikawa no Kanazawa. Fuyu wa, atsuatsu no oden ga ninki!','Last stop: Kanazawa in Ishikawa. Piping-hot oden is a winter favorite!',['ふーふー','Fūfū']),
+  L('おでんには、いろいろな「具」が入ってるよ。金沢には「カニ面」もあるんだ。','Oden ni wa, iroiro na "gu" ga haitte ru yo. Kanazawa ni wa "kanimen" mo aru n da.','Oden has all kinds of toppings. Kanazawa even has "kanimen", a stuffed crab shell.',['おでんの具','Oden no gu'],ODEN_EQ),
+  {t:'quiz',jp:'「たまご」は英語でどれ？',ro:'"Tamago" wa eigo de dore?',en:'Which English word is "tamago"?',w:['たまごは？','Tamago wa?'],opts:[
+   {jp:'Egg',en:'たまご · tamago',ok:1,r:['大正解！「たまご」は egg。おでんの人気者だよ。','Daiseikai! "Tamago" wa egg. Oden no ninkimono da yo.','Totally right! "Tamago" means egg, an oden favorite.',['大正解！','Daiseikai!']]},
+   {jp:'Radish',en:'だいこん · daikon',r:['radish は「だいこん」。答えは egg だよ。','Radish wa "daikon". Kotae wa egg da yo.','Radish is "daikon". The answer is egg.',['ざんねん！','Zannen!']]},
+   {jp:'Crab',en:'カニ · kani',r:['crab は「カニ」。正しくは egg！','Crab wa "kani". Tadashiku wa egg!','Crab is "kani". The right answer is egg!',['はずれ〜','Hazure~']]}]},
+  {t:'choice',jp:'中部地方の旅、どうだった？',ro:'Chūbu chihō no tabi, dō datta?',en:'How was the Chubu trip?',w:['どうだった？','Dō datta?'],opts:[
+   {jp:'たのしかった！',en:'tanoshikatta! · It was fun!',r:['よかった！富士山からおでんまで、いろいろ見たね。','Yokatta! Fujisan kara oden made, iroiro mita ne.','Great! From Mt. Fuji to oden, we saw so much.',['たのしい！','Tanoshii!']]},
+   {jp:'また来たい！',en:'mata kitai! · I want to come again!',r:['うれしい！つぎは別の地方もめぐろうね。','Ureshii! Tsugi wa betsu no chihō mo megurō ne.','Yay! Let\'s explore another region next.',['うれしい！','Ureshii!']]}]},
+  L('またいっしょに旅しようね。','Mata issho ni tabi shiyō ne.','Let\'s travel together again, okay?',['またね！','Mata ne!'])]}
+];
+const JP={
+ hokkaido:'M205 30L235 18L262 40L288 36L272 62L246 72L232 90L218 72L200 62Z',
+ tohoku:'M222 96L238 100L246 130L240 148L222 150L214 128L214 104Z',
+ kanto:'M222 150L240 148L238 168L226 182L210 178L206 160Z',
+ chubu:'M214 128L222 150L206 160L210 178L196 188L178 190L172 166L176 150L192 138L206 120Z',
+ kinki:'M172 166L178 190L176 198L160 198L146 190L142 174L156 164Z',
+ chugoku:'M142 174L146 190L120 188L98 186L78 184L62 188L56 178L76 168L100 164L124 162Z',
+ shikoku:'M100 198L140 196L152 208L134 218L110 216L96 208Z',
+ kyushu:'M48 194L68 192L76 208L70 232L54 246L38 234L34 212Z',
+ okinawa:'M8 252L14 248L16 254L10 258Z M22 244L26 240L28 246Z'
+};
+const japanMap=(hl,label,lx,ly,tx,ty)=>`<div class="pan" role="img" aria-label="日本地図：${label}の位置"><svg viewBox="0 0 300 262" aria-hidden="true"><rect x="2" y="232" width="34" height="28" rx="4" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".4"/>${Object.entries(JP).map(([k,d])=>`<path d="${d}" fill="${k===hl?'#e0432f':'#cfd6e4'}" stroke="#fff" stroke-width="1.5"/>`).join('')}<path d="M${lx} ${ly}L${tx} ${ty+4}" stroke="currentColor" stroke-width="1.5"/><text x="${tx}" y="${ty}" font-size="17" font-weight="900" fill="currentColor" text-anchor="${tx>lx?'start':'end'}">${label}</text><text x="40" y="250" font-size="13" fill="currentColor" opacity=".7">沖縄</text></svg></div>`;
+const MAP=japanMap('chubu','中部地方 Chubu',196,160,150,104);
+const PREF={
+ fukui:['福井','Fukui','M10 132L40 112L62 120L60 150L30 160Z',36,140],
+ ishikawa:['石川','Ishikawa','M40 112L50 60L70 28L82 40L72 80L72 110L62 120Z',58,78],
+ toyama:['富山','Toyama','M72 110L72 80L110 74L120 106L100 120Z',96,98],
+ niigata:['新潟','Niigata','M110 74L150 48L200 18L242 8L252 40L210 70L170 96L120 106Z',192,48],
+ nagano:['長野','Nagano','M120 106L170 96L192 110L186 160L160 176L140 150L126 130Z',158,132],
+ gifu:['岐阜','Gifu','M62 120L72 110L100 120L120 106L126 130L140 150L110 166L70 160L60 150Z',98,142],
+ aichi:['愛知','Aichi','M70 160L110 166L126 180L100 196L70 188Z',96,174],
+ shizuoka:['静岡','Shizuoka','M110 166L140 150L160 176L212 170L234 186L180 198L126 180Z',184,188],
+ yamanashi:['山梨','Yamanashi','M186 160L192 110L228 120L228 156L212 170L160 176Z',206,142]
+};
+const prefMap=hl=>`<div class="pan" role="img" aria-label="中部地方の地図：${hl.map(k=>PREF[k][0]).join('・')}の位置"><svg viewBox="0 0 260 214" aria-hidden="true">${Object.entries(PREF).map(([k,[j,e,d,x,y]])=>`<path d="${d}" fill="${hl.includes(k)?'#e0432f':'#cfd6e4'}" stroke="#fff" stroke-width="2"/>`).join('')}${Object.entries(PREF).map(([k,[j,e,d,x,y]])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${hl.includes(k)?15:12}" font-weight="900" fill="${hl.includes(k)?'#fff':'#4a5070'}">${j}</text><text x="${x}" y="${y+12}" text-anchor="middle" font-size="11" fill="${hl.includes(k)?'#fff':'#4a5070'}">${e}</text>`).join('')}</svg></div>`;
+const SL=[['のスタンプ、ゲット！','no sutanpu, getto!','You got the {} stamp!',['ゲット！','Getto!']],['のスタンプも、もらったよ！','no sutanpu mo, moratta yo!','You also got the {} stamp!',['もらった！','Moratta!']],['のスタンプ、ばっちり！','no sutanpu, bacchiri!','The {} stamp. Perfect!',['ばっちり！','Bacchiri!']],['のスタンプで、あとひとつ！','no sutanpu de, ato hitotsu!','The {} stamp! Just one more to go!',['やったね！','Yatta ne!']],['のスタンプで、ぜんぶそろった！','no sutanpu de, zenbu sorotta!','The {} stamp completes the set!',['そろった！','Sorotta!']]];
+const $=id=>document.getElementById(id);
+let gi=0,si=-1,step=0,score=0,quizN=0,t0=0,tick=null,stamps=[];
+const stampSvg=(s,gold)=>`<circle cx="40" cy="40" r="34" fill="none" stroke="${gold?'#c99a2a':s.col}" stroke-width="5"/><circle cx="40" cy="40" r="27" fill="none" stroke="${gold?'#c99a2a':s.col}" stroke-width="1.5"/><text x="40" y="52" font-size="32" font-weight="900" text-anchor="middle" fill="${gold?'#c99a2a':s.col}" font-family="serif">${s.mark}</text>`;
+function route(){$('route').innerHTML=STOPS.map((s,i)=>`<div class="${i<si?'done':i===si?'now':''}"><i></i>${s.r||s.name}</div>`).join('')}
+function clock(){const s=Math.floor((Date.now()-t0)/1000);$('clock').textContent=''}
+function speak(jp,ro,en,w){const wd=$('word');wd.classList.remove('on');if(w){$('wj').textContent=w[0];$('wr').textContent=w[1];$('we').textContent=WEN[w[0]]||'';requestAnimationFrame(()=>requestAnimationFrame(()=>wd.classList.add('on')))}for(const[k,v]of[['jp',jp],['ro',ro],['en',en]])$(k).textContent=v||'';const g=$('guide');g.classList.add('pop');setTimeout(()=>g.classList.remove('pop'),300)}
+function btns(list){$('acts').innerHTML='';list.forEach(([html,fn,cls])=>{const b=document.createElement('button');b.className='btn'+(cls?' '+cls:'');b.innerHTML=html;b.addEventListener('click',fn);$('acts').appendChild(b)});$('acts').firstChild?.focus({preventScroll:true})}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function setScene(k,place){$('bg').innerHTML=BG[k]();$('place').textContent=place}
+function title(){
+ setScene('start','Japan');si=-1;route();$('clock').textContent='';$('stamp').classList.remove('on');$('who').textContent='ガイドをえらんでね';
+ speak('いっしょに中部地方を旅しよう！','Issho ni Chūbu chihō o tabi shiyō!','Let\'s travel around the Chubu region together!',['よろしくね！','Yoroshiku ne!']);
+ $('extra').innerHTML=`<div class="pick" id="pick">${GUIDES.map((g,i)=>`<button data-i="${i}" aria-pressed="${i===gi}"><img src="${g.img}" alt="">${g.label}</button>`).join('')}</div>`;
+ $('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;gi=+b.dataset.i;$('gimg').src=GUIDES[gi].img;$('gimg').alt='ガイドの'+GUIDES[gi].name;[...$('pick').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+ $('gimg').src=GUIDES[gi].img;
+ btns([['出発する！<small>Start the trip</small>',intro]])}
+function intro(){
+ $('extra').innerHTML='';const gn=GUIDES[gi].name;$('who').textContent=gn;score=0;quizN=0;stamps=[];t0=Date.now();clearInterval(tick);tick=setInterval(clock,500);clock();
+ speak(`こんにちは！わたしは${gn}。今日は中部地方を案内するね。`,`Konnichiwa! Watashi wa ${gn}. Kyō wa Chūbu chihō o annai suru ne.`,`Hi! I'm ${gn}. Today I'll show you the Chubu region.`,['こんにちは！','Konnichiwa!']);
+ btns([['つぎへ ▶',()=>{$('extra').innerHTML=MAP;speak('中部地方は、日本のまん中にある地方。5か所をめぐるよ！','Chūbu chihō wa, Nihon no mannaka ni aru chihō. Gokasho o meguru yo!','The Chubu region is right in the middle of Japan. We\'ll visit 5 places!',['いこう！','Ikō!']);btns([['いこう！<small>Let\'s go!</small>',()=>goStop(0)]])}]])}
+function goStop(i){si=i;step=0;const s=STOPS[i];route();setScene(s.k,s.place);$('stamp').classList.remove('on');run()}
+function run(){
+ const s=STOPS[si],st=s.steps[step];
+ $('extra').innerHTML='';
+ if(!st){finishStop();return}
+ if(st.t==='line'){speak(st.jp,st.ro,st.en,st.w);if(st.html)$('extra').innerHTML=st.html;else if(step===0&&s.pref)$('extra').innerHTML=prefMap(s.pref);btns([['つぎへ ▶',()=>{step++;run()}]]);return}
+ speak(st.jp,st.ro,st.en,st.w);if(st.t==='quiz')quizN++;
+ btns(st.opts.map(o=>[`${esc(o.jp)}<small>${esc(o.en)}</small>`,()=>{if(st.t==='quiz'&&o.ok){score++;s.gold=1}speak(...o.r);btns([['つぎへ ▶',()=>{step++;run()}]])},'opt']))}
+function finishStop(){
+ const s=STOPS[si];stamps[si]=!!s.gold;$('stamp').innerHTML=stampSvg(s,s.gold);requestAnimationFrame(()=>$('stamp').classList.add('on'));
+ const c=SL[si];speak(s.name+c[0],s.name+' '+c[1],c[2].replace('{}',s.en),c[3]);
+ btns([[si<STOPS.length-1?`つぎの場所へ ▶<small>Next: ${esc(STOPS[si+1].en)}</small>`:'旅のおわりへ ▶',()=>si<STOPS.length-1?goStop(si+1):ending()]])}
+function ending(){
+ clearInterval(tick);const sec=Math.floor((Date.now()-t0)/1000);si=STOPS.length;route();setScene('start','旅のおわり');$('stamp').classList.remove('on');
+ speak('中部地方、ぜんぶ回れたね！ありがとう！','Chūbu chihō, zenbu mawareta ne! Arigatō!','We made it all around the Chubu region! Thank you!',['ありがとう！','Arigatō!']);
+ $('extra').innerHTML=`<div class="book">${STOPS.map((s,i)=>`<svg viewBox="0 0 80 80" role="img" aria-label="${s.name}のスタンプ">${stampSvg(s,stamps[i])}</svg>`).join('')}</div>
+ <p class="result">クイズ ${score} / ${quizN} 正解</p>
+ <p class="note">金色のスタンプは、クイズに正解した場所です。</p>`;
+ $('acts').innerHTML=`<a class="btn" href="./">ほかの旅をえらぶ<small>Choose another trip</small></a>`;
+ const b=document.createElement('button');b.className='btn opt';b.innerHTML='もう一度旅する<small>Play again</small>';b.addEventListener('click',()=>{STOPS.forEach(s=>delete s.gold);title()});$('acts').appendChild(b)}
+title();
+}
+</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")</script>
+</body>
+</html>
