@@ -132,7 +132,35 @@ const R={ja:'関西',ro:'Kansai',en:'the Kansai region',h1:'関西の旅',hl:['k
  hello:['いっしょに関西を旅しよう！','Issho ni Kansai o tabi shiyō!','Let\'s travel around the Kansai region together!',['よろしくね！','Yoroshiku ne!','Nice to meet you!']],
  ready:['お寺、たこ焼き、鹿、湖、夜景。5か所をめぐるよ。じゅんびはいい？','Otera, takoyaki, shika, mizuumi, yakei. Gokasho o meguru yo. Junbi wa ii?','Temples, takoyaki, deer, a lake and a night view: 5 spots. Ready?',['いこう！','Ikō!','Let\'s go!']]};
 const BG={
- start:()=>sky('#bfe3fb','#fff4f0')+`<path d="M0 160Q120 110 220 150T400 140V250H0Z" fill="#8fb88a"/><g transform="translate(290 150)"><rect x="-8" y="-90" width="16" height="90" fill="#c8241f"/>${[0,1,2,3,4].map(i=>`<path d="M${-40+i*3} ${-20-i*18}h${80-i*6}l-6-10h-${68-i*6}z" fill="#4a3a3a"/>`).join('')}</g>`,
+ start:()=>{
+  const win=(x,y,w,h,c)=>{let s='';for(let yy=y+8;yy<y+h-6;yy+=12)for(let xx=x+6;xx<x+w-6;xx+=11)if(((xx*7+yy*3)%5)<3)s+=`<rect x="${xx}" y="${yy}" width="5" height="6" fill="${c}" opacity=".85"/>`;return s};
+  const glow=(id,c)=>`<filter id="${id}" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="3" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>`;
+  const sign=(x,y,w,h,bg,bd,txt,fs,col,vert)=>`<g filter="url(#kg)"><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="5" fill="${bg}" stroke="${bd}" stroke-width="2.5"/>`+(vert?[...txt].map((ch,i)=>`<text x="${x+w/2}" y="${y+fs+4+i*(fs+3)}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="${col}">${ch}</text>`).join(''):`<text x="${x+w/2}" y="${y+h/2+fs*.36}" text-anchor="middle" font-size="${fs}" font-weight="900" fill="${col}">${txt}</text>`)+`</g>`;
+  return `<defs>${glow('kg')}<linearGradient id="kdusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#241a52"/><stop offset=".6" stop-color="#7a3f86"/><stop offset="1" stop-color="#ff9aa8"/></linearGradient><linearGradient id="kriver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2f6a"/><stop offset="1" stop-color="#141838"/></linearGradient></defs>`
+  +`<rect width="400" height="250" fill="url(#kdusk)"/>`
+  +[[40,20],[120,12],[200,30],[260,10],[360,24]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.2" fill="#fff" opacity=".8"/>`).join('')
+  /* back skyline */
+  +[[0,70,46],[40,96,40],[150,84,34],[180,104,40]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${170-y}" fill="#3a2c5e"/>${win(x,y,w,170-y,'#ffd98a')}`).join('')
+  /* right buildings with neon */
+  +`<rect x="222" y="40" width="64" height="130" fill="#2e2450"/>${win(222,96,64,74,'#ffe3a0')}`
+  +`<rect x="286" y="18" width="62" height="152" fill="#382a5c"/>${win(286,120,62,50,'#ffd0e0')}`
+  +`<rect x="348" y="58" width="52" height="112" fill="#2a2148"/>${win(348,110,52,60,'#bfe8ff')}`
+  +sign(228,48,52,40,'#ffd84a','#fff3b0','たこ焼き',12,'#c8241f')
+  +sign(296,26,30,88,'#ff4f8b','#ffd0e0','道頓堀',19,'#fff',1)
+  +sign(330,30,14,62,'#3ad0ff','#d8f6ff','',0,'#fff')
+  +sign(352,64,44,36,'#7a5cff','#e0d8ff','大阪',15,'#fff')
+  +sign(228,94,52,18,'#ff7a3a','#ffd0b0','OSAKA',11,'#fff')
+  +`<g filter="url(#kg)"><circle cx="374" cy="124" r="13" fill="none" stroke="#ffe066" stroke-width="3"/><text x="374" y="129" text-anchor="middle" font-size="13" font-weight="900" fill="#ffe066">食</text></g>`
+  /* lanterns */
+  +`<path d="M150 120Q270 140 400 118" stroke="#3a2030" stroke-width="1.2" fill="none"/>`+[160,186,212,238,264,290,316,342,368,394].map((x,i)=>{const y=122+Math.sin((x-150)/250*Math.PI)*14;return `<g filter="url(#kg)"><ellipse cx="${x}" cy="${y+7}" rx="6" ry="8" fill="${i%2?'#ff5a4a':'#ffb03a'}"/><rect x="${x-3}" y="${y-2}" width="6" height="2.5" fill="#2a1a1a"/></g>`}).join('')
+  /* river */
+  +`<rect y="170" width="400" height="80" fill="url(#kriver)"/>`
+  +[[250,'#ffd84a'],[310,'#ff4f8b'],[372,'#7a5cff'],[254,'#ff7a3a'],[60,'#ffd98a'],[196,'#ffd98a']].map(([x,c],i)=>`<g opacity=".55">${[0,1,2,3,4].map(k=>`<rect x="${x-10+((k*7+i*3)%9)}" y="${186+k*10}" width="${22-k*3}" height="2.5" rx="1.2" fill="${c}"/>`).join('')}</g>`).join('')
+  /* Ebisu bridge */
+  +`<path d="M110 176Q255 150 400 168V182Q255 166 110 190Z" fill="#8a7a6a"/><path d="M110 176Q255 150 400 168" stroke="#c9b8a0" stroke-width="2.5" fill="none"/>`
+  +[130,170,210,250,290,330,370].map(x=>{const y=176-Math.sin((x-110)/290*Math.PI)*20;return `<rect x="${x-1.2}" y="${y-12}" width="2.4" height="12" fill="#5a4a40"/><circle cx="${x}" cy="${y-13}" r="3" fill="#fff4c0" filter="url(#kg)"/>`}).join('')
+  +[[150,214],[205,226],[300,232],[350,212]].map(([x,y])=>`<path d="M${x-8} ${y}h16" stroke="#fff" stroke-width="1.2" opacity=".35"/>`).join('');
+ },
  kyoto:()=>sky('#a9d8f6','#eef8ff')+`<path d="M0 130Q100 90 200 120T400 110V250H0Z" fill="#5f9a5f"/><rect y="180" width="400" height="70" fill="#5a9ac8"/><g transform="translate(260 180)"><rect x="-70" y="-40" width="140" height="40" fill="#e8c04a"/><path d="M-86-40h172l-20-18h-132z" fill="#3a3a3a"/><rect x="-54" y="-88" width="108" height="30" fill="#f2d060"/><path d="M-70-88h140l-18-16h-104z" fill="#3a3a3a"/><rect x="-36" y="-124" width="72" height="20" fill="#f4d86a"/><path d="M-50-124h100l-26-22h-48z" fill="#3a3a3a"/><circle cy="-150" r="4" fill="#e8c04a"/></g><g opacity=".45" transform="translate(260 180) scale(1 -.4)"><rect x="-70" y="0" width="140" height="40" fill="#e8c04a"/></g>`,
  osaka:()=>sky('#1e2050','#5a3a6a')+[[0,60,60],[70,90,50],[310,50,90]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${250-y}" fill="#2a2240"/>`).join('')+`<rect x="180" y="26" width="170" height="64" rx="8" fill="#ffd84a"/><text x="265" y="70" font-size="34" font-weight="900" text-anchor="middle" fill="#c8241f">たこ焼き</text><rect y="190" width="400" height="60" fill="#3a5a8a"/><g transform="translate(290 165)"><rect x="-70" y="10" width="140" height="18" rx="4" fill="#2a2a2a"/>${[-45,-15,15,45].map(x=>`<circle cx="${x}" cy="4" r="13" fill="#d89a4a"/><path d="M${x-8} 0q8 6 16 0" stroke="#6a3a1a" stroke-width="3" fill="none"/>`).join('')}<path d="M-50-10q10-14 0-24M0-12q10-14 0-24M50-10q10-14 0-24" stroke="#fff" stroke-width="3" fill="none" opacity=".6"/></g>`,
  nara:()=>sky('#bfe6c8','#f6fbf0')+`<rect y="170" width="400" height="80" fill="#8ac07a"/>${[30,90,350].map(x=>`<rect x="${x}" y="80" width="12" height="100" fill="#6a4a2a"/><circle cx="${x+6}" cy="80" r="30" fill="#4f8a3a"/>`).join('')}<g transform="translate(270 200)"><ellipse cx="0" cy="-30" rx="48" ry="24" fill="#b8763a"/>${[-30,-12,14,32].map(x=>`<rect x="${x}" y="-12" width="7" height="40" fill="#9a5f2a"/>`).join('')}<path d="M36-44l24-40l14 6l-14 38z" fill="#b8763a"/><ellipse cx="70" cy="-84" rx="16" ry="11" fill="#b8763a"/><circle cx="74" cy="-87" r="2.5" fill="#2a1a1a"/><path d="M60-94l-8-18M66-95l4-18M70-112l6-6M54-110l-6-6" stroke="#8a5a2a" stroke-width="3" stroke-linecap="round"/>${[-20,0,20].map((x,i)=>`<circle cx="${x}" cy="${-38+(i%2)*6}" r="3.5" fill="#f4e4c0"/>`).join('')}</g><circle cx="190" cy="210" r="12" fill="#e8c890"/>`,
